@@ -1,25 +1,226 @@
 {
-  "_comment": "רשימת מדדים להשוואת קרנות מחקות וסל. מלא כאן את מספרי הקרן/ISIN הרשמיים ממאיה/פאנדר.",
   "indices": {
     "ta90": {
       "label": "ת״א 90",
-      "takeaway": "משווה בין קרנות עוקבות ת״א 90 לפי דמי ניהול, פער עקיבה ושינויי עלות שפורסמו במאיה/פאנדר.",
-      "items": []
+      "takeaway": "MTF מחקה ת״א 90 (5130620) היא הזולה ביותר בעלות כוללת (0.13%). קסם ETF (1146331) מאפשרת מסחר תוך-יומי אך בעלות קבועה גבוהה משמעותית.",
+      "items": [
+        {
+          "id": "5130620",
+          "name": "MTF מחקה ת\"א 90 (מגדל)",
+          "security_id": "5130620",
+          "copy_value": "5130620",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.13,
+          "feeLabel": "0.10% + נאמנות 0.03%",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: העלות הכוללת הנמוכה בקבוצה (0.13%). חיסרון: מסחר לפי שער סוף יום בלבד.",
+          "rankScore": 92,
+          "rankLabel": "זולה בקבוצה",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5130620"
+        },
+        {
+          "id": "5130919",
+          "name": "אי.בי.אי. מחקה ת\"א 90 (4A)",
+          "security_id": "5130919",
+          "copy_value": "5130919",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.22,
+          "feeLabel": "0.20% + נאמנות 0.02%",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: דמי נאמנות נמוכים (0.02%). חיסרון: דמי ניהול כפולים מ-MTF.",
+          "rankScore": 76,
+          "rankLabel": "בינוני",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5130919"
+        },
+        {
+          "id": "1146331",
+          "name": "קסם ETF ת\"א 90 (4A)",
+          "security_id": "1146331",
+          "copy_value": "1146331",
+          "fundType": "קרן סל",
+          "feeNum": 0.61,
+          "feeLabel": "0.60% + נאמנות 0.01% (משתנים: 0.1%)",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "לבדוק דמי ניהול משתנים",
+          "feeChangeType": "up",
+          "proCon": "יתרון: מסחר תוך-יומי רציף כמו מניה. חיסרון: דמי ניהול קבועים גבוהים מאוד ביחס לקרנות מחקות.",
+          "rankScore": 48,
+          "rankLabel": "יקרה (ETF)",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/tradedfund/quote/generalview/1146331"
+        }
+      ]
     },
     "sp500": {
       "label": "S&P 500",
-      "takeaway": "משווה בין קרנות מחקות ו-ETF איריים/ישראליים על S&P 500, כולל התייחסות לגידור מט״ח ודמי ניהול.",
-      "items": []
+      "takeaway": "הראל (5129275) ו-MTF (5122627) גובות 0% דמי ניהול (רק נאמנות 0.02%–0.03%). שימו לב שכל שלוש הקרנות חשופות לשער הדולר.",
+      "items": [
+        {
+          "id": "5129275",
+          "name": "הראל מחקה S&P 500 (4D)",
+          "security_id": "5129275",
+          "copy_value": "5129275",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.02,
+          "feeLabel": "0% + נאמנות 0.02%",
+          "trackingDiffNum": 11.76,
+          "trackingDiffLabel": "תשואה 12 ח׳: +11.76% (לפני השוואת מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: הגדולה (3.89 מיליארד ₪) והזולה בנאמנות (0.02%). חיסרון: חשופה לדולר; שער סוף יום.",
+          "rankScore": 96,
+          "rankLabel": "היעילה בקבוצה",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5129275"
+        },
+        {
+          "id": "5122627",
+          "name": "MTF מחקה S&P 500 (מגדל)",
+          "security_id": "5122627",
+          "copy_value": "5122627",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.03,
+          "feeLabel": "0% + נאמנות 0.03%",
+          "trackingDiffNum": 11.61,
+          "trackingDiffLabel": "תשואה שנה: +11.61% (נכון ל-17/12/2026)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: דמי ניהול 0% ונכסים של 2.42 מיליארד ₪. חיסרון: נאמנות 0.03% (מעל הראל); חשופה לדולר.",
+          "rankScore": 92,
+          "rankLabel": "כדאית מאוד",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5122627"
+        },
+        {
+          "id": "5113998",
+          "name": "תכלית S&P 500 TTF",
+          "security_id": "5113998",
+          "copy_value": "5113998",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.33,
+          "feeLabel": "0.30% + נאמנות 0.03%",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: קרן ותיקה. חיסרון: דמי ניהול גבוהים (0.30%) ביחס לאלטרנטיבות 0% באותו מדד.",
+          "rankScore": 52,
+          "rankLabel": "יקרה משמעותית",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5113998"
+        }
+      ]
     },
     "ta35": {
       "label": "ת״א 35 / ת״א 125",
-      "takeaway": "השוואת יעילות ועלויות במדדי הדגל המקומיים.",
-      "items": []
+      "takeaway": "הראל מחקה ת״א 125 (5122510) מובילה בעלות כוללת של 0.02% בלבד לעומת 0.10% ב-MTF (5109889).",
+      "items": [
+        {
+          "id": "5122510",
+          "name": "הראל מחקה ת\"א 125 (4A)",
+          "security_id": "5122510",
+          "copy_value": "5122510",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.02,
+          "feeLabel": "0% + נאמנות 0.02%",
+          "trackingDiffNum": 10.77,
+          "trackingDiffLabel": "תשואה 12 ח׳: +10.77% (לפני השוואת מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: עלות כוללת 0.02%, נכסים של 2.2 מיליארד ₪. חיסרון: דמי ניהול עשויים להתעדכן בעתיד.",
+          "rankScore": 95,
+          "rankLabel": "היעילה בקבוצה",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5122510"
+        },
+        {
+          "id": "5109889",
+          "name": "MTF מחקה ת\"א 125 (4A)",
+          "security_id": "5109889",
+          "copy_value": "5109889",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.10,
+          "feeLabel": "0.10% + נאמנות 0%",
+          "trackingDiffNum": 10.69,
+          "trackingDiffLabel": "תשואה 12 ח׳: +10.69% (לפני השוואת מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: דמי נאמנות 0%, ותיקה (2008) וגדולה (2.34 מיליארד ₪). חיסרון: סה״כ עלות גבוהה מהראל.",
+          "rankScore": 84,
+          "rankLabel": "טובה",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5109889"
+        }
+      ]
     },
     "bonds": {
-      "label": "אג״ח ממשלתי / קונצרני",
-      "takeaway": "מעקב אחר דמי ניהול ותשואה נטו בקרנות אג״ח ומדדי תל-בונד.",
-      "items": []
+      "label": "אג״ח / תל-בונד 60",
+      "takeaway": "בקרנות תל-בונד 60 צמודות, הראל (5121835) זולה יותר בעלות כוללת (0.218%) לעומת MTF ואי.בי.אי (0.28%).",
+      "items": [
+        {
+          "id": "5121835",
+          "name": "הראל מחקה תל בונד 60 צמודות",
+          "security_id": "5121835",
+          "copy_value": "5121835",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.218,
+          "feeLabel": "0.20% + נאמנות 0.018%",
+          "trackingDiffNum": 1.89,
+          "trackingDiffLabel": "YTD: +1.89% (לבדיקה מול מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: העלות הכוללת הנמוכה בקבוצה (0.218%). חיסרון: חשופה לריבית ולמדד המחירים לצרכן.",
+          "rankScore": 89,
+          "rankLabel": "זולה בקבוצה",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5121835"
+        },
+        {
+          "id": "5122262",
+          "name": "MTF מחקה תל בונד 60 צמודות",
+          "security_id": "5122262",
+          "copy_value": "5122262",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.28,
+          "feeLabel": "0.25% + נאמנות 0.03%",
+          "trackingDiffNum": 2.13,
+          "trackingDiffLabel": "תשואה 12 ח׳: +2.13% (YTD: +1.82%)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: היקף נכסים גדול מאי.בי.אי (343 מ׳ ₪). חיסרון: יקרה מהראל ב-0.062% בשנה.",
+          "rankScore": 78,
+          "rankLabel": "בינוני",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5122262"
+        },
+        {
+          "id": "5115100",
+          "name": "אי.בי.אי. מחקה תל בונד 60 צמודות",
+          "security_id": "5115100",
+          "copy_value": "5115100",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.28,
+          "feeLabel": "0.25% + נאמנות 0.03%",
+          "trackingDiffNum": 2.13,
+          "trackingDiffLabel": "תשואה 12 ח׳: +2.13% (YTD: +1.81%)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: ותיקה (2010), תשואה זהה ל-MTF. חיסרון: קטנה יותר (92.9 מ׳ ₪) ויקרה מהראל.",
+          "rankScore": 74,
+          "rankLabel": "בינוני",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5115100"
+        }
+      ]
     }
   }
 }
