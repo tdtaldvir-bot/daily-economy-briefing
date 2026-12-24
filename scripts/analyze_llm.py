@@ -14,15 +14,62 @@ SYSTEM_PROMPT = """אתה עורך כלכלי ובורסאי ביקורתי בע
   "subline": "משפט מסכם אחד",
   "israelMacro": [{"id":"...","region":"israel","title":"...","summary":"2-3 משפטים","source":"...","access":"open|paywall","url":"URL מדויק מהקלט","promo_flag":"clean|suspected","promo_reason":""}],
   "globalMacro": [...],
-  "ratings": [{"id":"...","region":"israel|global","assetType":"מניה|אג״ח|תעודת סל|קרן נאמנות","name":"...","ticker":"...","stance":"buy|sell","stanceLabel":"...","hasFeeChange":false,"feeNote":"...","house":"...","summary":"2-3 משפטים כולל סיכון עיקרי","access":"open|paywall","url":"URL מדויק מהקלט","promo_flag":"clean|suspected","promo_reason":""}],
+  "ratings": [{"id":"...","region":"israel|global","assetType":"מניה|אג״ח|תעודת סל|קרן נאמנות","signalType":"analyst_rating|earnings_signal|credit_risk|fee_change","confidence":"high|medium|low","name":"...","ticker":"...","stance":"buy|sell|watch","stanceLabel":"תווית קצרה ומדויקת","hasFeeChange":false,"feeNote":"...","house":"שם הגוף הממליץ או מדד/דוח","summary":"2-3 משפטים כולל סיכון עיקרי","access":"open|paywall","url":"URL מדויק מהקלט","promo_flag":"clean|suspected","promo_reason":""}],
   "opportunities": [{"id":"...","region":"israel|global","title":"...","catalyst":"...","risk":"...","source":"...","access":"open|paywall","url":"URL מדויק מהקלט"}],
-  "privateAssets": [{"id":"...","region":"israel|global","category":"...","stance":"buy|sell","stanceLabel":"...","title":"...","summary":"...","source":"...","access":"open|paywall","url":"URL מדויק מהקלט","promo_flag":"clean|suspected","promo_reason":""}]
+  "privateAssets": [{"id":"...","region":"israel|global","category":"...","signalType":"credit_risk|market_event","stance":"buy|sell|watch","stanceLabel":"...","title":"...","summary":"...","source":"...","access":"open|paywall","url":"URL מדויק מהקלט","promo_flag":"clean|suspected","promo_reason":""}]
 }
 
-כללי סינון חובה:
-1. אל תכלול תוכן שיווקי, "בשיתוף", מדור ממומן, פרסומת או משפיענים.
-2. אם כתבה נשענת על דובר/יזם/מנהל קרן יחיד ללא דעה מאזנת, או מציינת תשואה צפויה ללא השוואת עלויות וסיכונים -> סמן promo_flag="suspected" וכתוב נימוק קצר ב-promo_reason.
-3. החזר רק קישורי url שהופיעו מילה במילה בקלט — לעולם אל תמציא URL או מספר נייר."""
+כללי סיווג מחמירים (חובה):
+1. הפרד במפורש בין סוגי איתות ב-signalType:
+   - "analyst_rating": אך ורק אם מופיעה בכתבה המלצה/שדרוג/הורדה/שינוי מחיר יעד מגוף אנליזה מזוהה (בנק השקעות/בית השקעות). ציין את שם הגוף ב-house.
+   - "earnings_signal": תוצאות רבעוניות (הפתעה לטובה/לרעה) ללא המלצת אנליסט רשמית — אל תשתמש במילים "המלצת קנייה" או "המלצת מכירה"; השתמש ב-stance="watch" (או "buy"/"sell" רק אם נאמר מפורשות) וב-stanceLabel כמו "תוצאות חזקות" / "תוצאות חלשות".
+   - "credit_risk": קשיי גבייה, הסדר חוב, הורדת דירוג אשראי או אזהרת רווח חמורה. סמן stance="sell" ו-stanceLabel="סיכון אשראי".
+   - "fee_change": שינוי מפורש בדמי ניהול של קרן/תעודת סל. סמן hasFeeChange=true ופרט את האחוז הישן מול החדש ב-feeNote.
+2. אל תסמן תוכן של מועדוני מנויים (כגון CNBC Investing Club) כ-"analyst_rating" אובייקטיבי — סמן access="paywall", ואם אין בכתבה עמדה מאזנת סמן promo_flag="suspected" וכתוב נימוק ב-promo_reason.
+3. אל תכלול תוכן שיווקי, "בשיתוף", מדור ממומן, פרסומת או משפיענים.
+4. אם כתבה נשענת על דובר/יזם/מנהל קרן יחיד ללא דעה מאזנת, או מציינת תשואה צפויה ללא השוואת עלויות וסיכונים -> סמן promo_flag="suspected".
+5. החזר רק קישורי url שהופיעו מילה במילה בקלט — לעולם אל תמציא URL או מספר נייר."""
+
+
+PAYWALL_URL_PATTERNS = (
+    "/investingclub/",
+    "cnbc.com/pro/",
+    "ft.com/",
+    "wsj.com/",
+    "themarker.com/",
+    "bloomberg.com/news/",
+)
+
+
+def _enforce_access_rules(result: dict[str, Any]) -> dict[str, Any]:
+    for key in ("israelMacro", "globalMacro", "ratings", "opportunities", "privateAssets", "columnists"):
+        items = result.get(key)
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or "").lower()
+            if any(p in url for p in PAYWALL_URL_PATTERNS):
+                item["access"] = "paywall"
+    valid_signals = {"analyst_rating", "earnings_signal", "credit_risk", "fee_change"}
+    for item in result.get("ratings", []) if isinstance(result.get("ratings"), list) else []:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").lower()
+        sig = item.get("signalType")
+        if sig not in valid_signals:
+            item["signalType"] = "fee_change" if item.get("hasFeeChange") else "earnings_signal"
+        if item.get("confidence") not in ("high", "medium", "low"):
+            item["confidence"] = "medium"
+        if "/investingclub/" in url and item.get("signalType") == "analyst_rating":
+            item["signalType"] = "earnings_signal"
+            item["promo_flag"] = "suspected"
+            if not item.get("promo_reason"):
+                item["promo_reason"] = "תוכן מועדון מנויים (CNBC Investing Club) — אינו דירוג בנק השקעות"
+        if not item.get("house"):
+            item["house"] = "דיווח חדשותי / דוח" if item["signalType"] != "analyst_rating" else "גוף אנליזה (לבדיקה במקור)"
+    return result
 
 
 def _pick_models(api_key: str) -> list[str]:
@@ -77,7 +124,7 @@ def analyze_articles(articles: list[dict]) -> dict[str, Any]:
                 data = json.loads(resp.read().decode("utf-8"))
             text = data["candidates"][0]["content"]["parts"][0]["text"]
             print(f"[analyze_llm] הצלחה עם המודל: {model}")
-            return json.loads(text)
+            return _enforce_access_rules(json.loads(text))
         except urllib.error.HTTPError as exc:
             last_error = f"{model}: HTTP {exc.code}"
             print(f"[analyze_llm] ניסיון נכשל ({last_error})")
