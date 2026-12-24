@@ -25,6 +25,23 @@ def load_sources(config_path: Path) -> dict:
     return json.loads(config_path.read_text(encoding="utf-8"))
 
 
+PAYWALL_URL_PATTERNS = (
+    "/investingclub/",
+    "cnbc.com/pro/",
+    "ft.com/",
+    "wsj.com/",
+    "themarker.com/",
+    "bloomberg.com/news/",
+)
+
+
+def _detect_access(url: str, default_access: str = "open") -> str:
+    low = (url or "").lower()
+    if any(p in low for p in PAYWALL_URL_PATTERNS):
+        return "paywall"
+    return default_access
+
+
 def _is_explicit_promo(text: str, url: str, block_keywords: list[str]) -> bool:
     hay = f"{text} {url}".lower()
     return any(kw.lower() in hay for kw in block_keywords)
@@ -66,7 +83,7 @@ def _parse_rss(xml_bytes: bytes, source_meta: dict, category: str, block_keyword
             "snippet": desc[:600],
             "url": link,
             "source": source_meta.get("name", ""),
-            "access": source_meta.get("access", "open"),
+            "access": _detect_access(link, source_meta.get("access", "open")),
         })
     return items, blocked
 
