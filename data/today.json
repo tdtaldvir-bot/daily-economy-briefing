@@ -1,10 +1,53 @@
 {
   "dateIso": "2026-12-24",
-  "dateLabel": "מהדורת 24.12.2026 (התחלתית)",
-  "headline": "מבט כלכלי ובורסאי יומי — מוכן להרצה אוטומטית ראשונה",
-  "subline": "לאחר העלאת הקבצים ל-GitHub והרצת ה-Workflow הראשון, קובץ זה יתעדכן אוטומטית בכל בוקר.",
+  "dateLabel": "מהדורת 24.12.2026",
+  "headline": "סיכום בורסאי יומי — עדכון מקורות ראשוני",
+  "subline": "מצב בסיס (ללא מפתח GEMINI_API_KEY או ללא כתבות חדשות)",
   "blockedCount": 0,
-  "markets": [],
+  "markets": [
+    {
+      "name": "S&P 500",
+      "value": "7,423.44",
+      "change": "+0.61%",
+      "up": true
+    },
+    {
+      "name": "Nasdaq",
+      "value": "25,206.58",
+      "change": "+0.71%",
+      "up": true
+    },
+    {
+      "name": "ת״א 125",
+      "value": "4,165.76",
+      "change": "+0.85%",
+      "up": true
+    },
+    {
+      "name": "USD / ILS",
+      "value": "3.30",
+      "change": "-1.21%",
+      "up": false
+    },
+    {
+      "name": "אג״ח 10Y ארה״ב",
+      "value": "5.03",
+      "change": "+0.04%",
+      "up": true
+    },
+    {
+      "name": "זהב",
+      "value": "3,650.10",
+      "change": "+0.87%",
+      "up": true
+    },
+    {
+      "name": "נפט Brent",
+      "value": "88.04",
+      "change": "-2.88%",
+      "up": false
+    }
+  ],
   "trackerComparisons": {
     "ta90": {
       "label": "ת״א 90",
@@ -29,8 +72,136 @@
   },
   "ratings": [],
   "opportunities": [],
-  "israelMacro": [],
+  "israelMacro": [
+    {
+      "id": "raw-0",
+      "region": "israel",
+      "title": "מה שלא יקרה, בשנה הקרובה קרן ההשתלמות שלכם תהיה שווה פחות",
+      "summary": "בלי קשר לשינוי המס, קרן ההשתלמות תיפגע &#8226; בבנק ישראל רוצים שישי בלי לימודים &#8226; ובמשרד החקלאות מצאו עם מי להתייעץ &#8226; זרקור על כמה עניינים שעל הפרק",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568894#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-1",
+      "region": "israel",
+      "title": "השב\"כ מזהיר: מאמצים איראניים להניע אלימות בחסות המחאה",
+      "summary": "דיווחים בלבנון: צה\"ל תקף בדרום המדינה &#8226; טראמפ ואיזנקוט סיכמו: אלו הקווים האדומים באיראן &#8226; כמחצית מהעצורים בהפגנות נגד הממשלה הם קטינים; בכיר במשטרה: \"איילון - שדה קרב\" &#8226; המצור הימי על איראן הביא לעצירה כמעט מוחלטת של יצוא הנפט הגולמי שלה &#8226; סעודיה: אזעקות הופעלו במזרח הממלכה &#8226; עדכונים שוטפים",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568802#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-2",
+      "region": "israel",
+      "title": "מגמה חיובית בוול סטריט; הביטקוין מזנק ב-6%",
+      "summary": "נאסד\"ק עולה ב-0.7% &#8226; היום מתחילים שבעת ימי \"ראלי סנטה קלאוס\" &#8226; הביטקוין עולה ב-6% ומתאושש; ירידת הנפט וההתאוששות במניות הטכנולוגיה תומכות בסנטימנט &#8226; הבית הלבן הודיע על הארכת הפסקת האש במלחמת הסחר מול סין &#8226; מייקל ברי מהמר על ברודקום, ומסמן את אנתרופיק לשורט &#8226; מחירי הנפט מטפסים &#8226; המסחר בוול סטריט יינעל היום בשעה 20:00",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568797#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-3",
+      "region": "israel",
+      "title": "שפל של 72 שנה: הנתון ההיסטורי שמאותת על שינוי כיוון בארה\"ב",
+      "summary": "מאזן הגירה שלילי בארה\"ב לראשונה זה 72 שנה &bull; מתקפת סייבר חריגה הובילה השבוע למראות משונים ומבצעי חיסול מאולתרים באוסטרליה &bull; ואיך הגיבו בטאיוואן לפליטת הפה של טראמפ? &#8226; זום גלובלי",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568873#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-4",
+      "region": "israel",
+      "title": "תכסיס הקסמים הכי קשה של הוליווד: העיבוד הטלוויזיוני החדש של \"הארי פוטר\" שעולה 2 מיליארד דולר",
+      "summary": "סקיידאנס, הבעלים החדשים של וורנר ברדרס, מהמרת על להיט שיימשך עשור &#8226; זאת, על אף הבחינה המדוקדקת מצד המעריצים וסופרת אחת שנויה במחלוקת",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568334#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-5",
+      "region": "israel",
+      "title": "באיזו שעה הכי כדאי לכם לקנות מניות?",
+      "summary": "נתונים של איזו יחידה צבאית נחשפו השבוע כחלק ממתקפת סייבר &#8226; איזה חוק מתכוונים במשרד התחבורה לבטל בקרוב? &#8226; וגם: מהו היום הכי עמוס בכבישי ישראל &#8226; החידון הכלכלי",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568853#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    }
+  ],
   "globalMacro": [],
   "privateAssets": [],
-  "columnists": []
+  "columnists": [
+    {
+      "id": "col-0",
+      "region": "global",
+      "author": "Matt Levine",
+      "outlet": "Bloomberg - Money Stuff",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "open",
+      "url": "https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine"
+    },
+    {
+      "id": "col-1",
+      "region": "global",
+      "author": "Martin Wolf",
+      "outlet": "Financial Times",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.ft.com/martin-wolf"
+    },
+    {
+      "id": "col-2",
+      "region": "global",
+      "author": "Gillian Tett",
+      "outlet": "Financial Times",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.ft.com/gillian-tett"
+    },
+    {
+      "id": "col-3",
+      "region": "israel",
+      "author": "שאול אמסטרדמסקי",
+      "outlet": "כאן חדשות",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "open",
+      "url": "https://www.kan.org.il/"
+    },
+    {
+      "id": "col-4",
+      "region": "israel",
+      "author": "סמי פרץ / איתן אבריאל",
+      "outlet": "TheMarker",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.themarker.com/"
+    },
+    {
+      "id": "col-5",
+      "region": "israel",
+      "author": "חנן שטיינהרט",
+      "outlet": "גלובס",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/"
+    }
+  ]
 }
