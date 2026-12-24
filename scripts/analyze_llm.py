@@ -74,7 +74,10 @@ def _enforce_access_rules(result: dict[str, Any]) -> dict[str, Any]:
 
 def _pick_models(api_key: str) -> list[str]:
     env_model = os.getenv("GEMINI_MODEL", "").strip()
-    candidates = [m for m in [env_model, "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"] if m]
+    skip_words = ("tts", "image", "audio", "live", "embedding", "imagen", "veo", "lite")
+    ordered: list[str] = []
+    if env_model:
+        ordered.append(env_model)
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
         with urllib.request.urlopen(url, timeout=15) as resp:
@@ -83,14 +86,19 @@ def _pick_models(api_key: str) -> list[str]:
             m["name"].replace("models/", "")
             for m in data.get("models", [])
             if "generateContent" in m.get("supportedGenerationMethods", [])
-            and "flash" in m.get("name", "").lower()
+            and "gemini" in m.get("name", "").lower()
+            and not any(w in m.get("name", "").lower() for w in skip_words)
         ]
-        for m in available:
-            if m not in candidates:
-                candidates.append(m)
-    except Exception:
-        pass
-    return candidates[:6]
+        # העדפה ברורה ל-flash עדכני ויציב, ואז שאר המודלים הזמינים בפועל
+        flash = [m for m in available if "flash" in m.lower()]
+        others = [m for m in available if m not in flash]
+        for m in flash + others:
+            if m not in ordered:
+                ordered.append(m)
+    except Exception as exc:
+        print(f"[analyze_llm] לא הצליח לשלוף רשימת מודלים: {exc}")
+        ordered.extend(["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"])
+    return ordered[:10]
 
 
 def analyze_articles(articles: list[dict]) -> dict[str, Any]:
