@@ -2,19 +2,19 @@
   "dateIso": "2026-12-24",
   "dateLabel": "מהדורת 24.12.2026",
   "headline": "סיכום בורסאי יומי — עדכון מקורות ראשוני",
-  "subline": "מצב בסיס (ללא מפתח GEMINI_API_KEY או ללא כתבות חדשות)",
+  "subline": "כשל זמני ב-Gemini API — מוצגות כותרות גולמיות",
   "blockedCount": 0,
   "markets": [
     {
       "name": "S&P 500",
-      "value": "7,423.44",
-      "change": "+0.61%",
+      "value": "7,430.82",
+      "change": "+0.71%",
       "up": true
     },
     {
       "name": "Nasdaq",
-      "value": "25,206.58",
-      "change": "+0.71%",
+      "value": "25,227.00",
+      "change": "+0.79%",
       "up": true
     },
     {
@@ -26,7 +26,7 @@
     {
       "name": "USD / ILS",
       "value": "3.30",
-      "change": "-1.21%",
+      "change": "-1.22%",
       "up": false
     },
     {
@@ -37,14 +37,14 @@
     },
     {
       "name": "זהב",
-      "value": "3,650.10",
-      "change": "+0.87%",
+      "value": "3,645.60",
+      "change": "+0.75%",
       "up": true
     },
     {
       "name": "נפט Brent",
-      "value": "88.04",
-      "change": "-2.88%",
+      "value": "88.02",
+      "change": "-2.90%",
       "up": false
     }
   ],
