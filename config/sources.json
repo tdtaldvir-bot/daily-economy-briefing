@@ -1,0 +1,116 @@
+{
+  "_comment": "רשימה לבנה בלבד - הסקריפט אוסף מידע רק מהכתובות הרשומות כאן. אפשר להוסיף/להסיר פידים בלי לגעת בקוד.",
+  "promo_block_keywords": [
+    "תוכן שיווקי",
+    "בשיתוף",
+    "מדור ממומן",
+    "כתבת תדמית",
+    "פרסומת",
+    "sponsored",
+    "paid post",
+    "promoted",
+    "brand voice",
+    "partner content"
+  ],
+  "israel_news": [
+    {
+      "name": "גלובס - ראשי",
+      "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2",
+      "access": "paywall"
+    },
+    {
+      "name": "גלובס - שוק ההון",
+      "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585",
+      "access": "paywall"
+    },
+    {
+      "name": "כלכליסט - שוק ההון",
+      "url": "https://www.calcalist.co.il/GeneralRSS/0,16335,L-3778,00.xml",
+      "access": "paywall"
+    },
+    {
+      "name": "בנק ישראל - הודעות לעיתונות",
+      "url": "https://www.boi.org.il/he/CommunicationAndPublications/PressReleases/Pages/default.aspx",
+      "access": "open",
+      "type": "page_ref"
+    }
+  ],
+  "global_news": [
+    {
+      "name": "CNBC Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135",
+      "access": "open"
+    },
+    {
+      "name": "Yahoo Finance Top News",
+      "url": "https://finance.yahoo.com/news/rssindex",
+      "access": "open"
+    },
+    {
+      "name": "MarketWatch Top Stories",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "access": "open"
+    },
+    {
+      "name": "Investing.com News",
+      "url": "https://www.investing.com/rss/news.rss",
+      "access": "open"
+    }
+  ],
+  "private_assets": [
+    {
+      "name": "כלכליסט - נדל״ן",
+      "url": "https://www.calcalist.co.il/GeneralRSS/0,16335,L-3704,00.xml",
+      "access": "paywall"
+    },
+    {
+      "name": "גלובס - נדל״ן ותשתיות",
+      "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=607",
+      "access": "paywall"
+    }
+  ],
+  "columnists": [
+    {
+      "author": "Matt Levine",
+      "outlet": "Bloomberg - Money Stuff",
+      "url": "https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine",
+      "access": "open",
+      "region": "global"
+    },
+    {
+      "author": "Martin Wolf",
+      "outlet": "Financial Times",
+      "url": "https://www.ft.com/martin-wolf",
+      "access": "paywall",
+      "region": "global"
+    },
+    {
+      "author": "Gillian Tett",
+      "outlet": "Financial Times",
+      "url": "https://www.ft.com/gillian-tett",
+      "access": "paywall",
+      "region": "global"
+    },
+    {
+      "author": "שאול אמסטרדמסקי",
+      "outlet": "כאן חדשות",
+      "url": "https://www.kan.org.il/",
+      "access": "open",
+      "region": "israel"
+    },
+    {
+      "author": "סמי פרץ / איתן אבריאל",
+      "outlet": "TheMarker",
+      "url": "https://www.themarker.com/",
+      "access": "paywall",
+      "region": "israel"
+    },
+    {
+      "author": "חנן שטיינהרט",
+      "outlet": "גלובס",
+      "url": "https://www.globes.co.il/",
+      "access": "paywall",
+      "region": "israel"
+    }
+  ]
+}

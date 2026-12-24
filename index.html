@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מבט כלכלי ובורסאי יומי — אב-טיפוס</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Prototype Disclaimer Banner -->
+  <div class="bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+      <div class="flex items-center gap-2">
+        <i data-lucide="flask-conical" class="w-4 h-4 shrink-0"></i>
+        <span><strong>מצב אב-טיפוס (מיקוד בורסה והשוואת עלויות):</strong> כל הנתונים, התשואות ודמי הניהול בעמוד להמחשת המבנה בלבד. בגרסה האוטומטית יימשכו ישירות מדיווחי <strong>מאיה/מגנ״א, פאנדר והבורסה</strong>.</span>
+      </div>
+      <span class="text-xs font-medium text-amber-800 dark:text-amber-300">ללא משפיענים ומפרסמים · מידע בלבד, לא ייעוץ</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sm:sticky sm:top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">מבט כלכלי ובורסאי יומי</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">מניות, אג״ח, תעודות סל וקרנות · השוואת תשואה מול דמי ניהול ושינויי עלויות</p>
+          </div>
+        </div>
+
+        <!-- Header Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-sm">
+            <i data-lucide="calendar" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
+            <span class="sr-only">בחירת תאריך ארכיון</span>
+            <select id="archiveSelect" class="bg-transparent text-slate-800 dark:text-slate-100 font-medium focus:outline-none cursor-pointer">
+              <option value="2026-12-24">24.12.2026 · היום (דוגמה)</option>
+              <option value="2026-12-23">23.12.2026 · אתמול (דוגמה)</option>
+              <option value="2026-12-22">22.12.2026 · שלשום (דוגמה)</option>
+            </select>
+          </label>
+
+          <button id="openSavedBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+            <i data-lucide="bookmark" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <span class="hidden sm:inline">שמורים</span>
+            <span id="savedCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white">0</span>
+          </button>
+
+          <button id="openJsonBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors" title="צפייה ב-JSON או טעינת נתונים">
+            <i data-lucide="braces" class="w-4 h-4 text-slate-600 dark:text-slate-300"></i>
+            <span class="hidden md:inline">JSON</span>
+          </button>
+
+          <button id="themeToggle" type="button" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors" aria-label="החלפת מצב תצוגה">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search + Filters Row -->
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center gap-3">
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="search" placeholder="חיפוש לפי מניה, אג״ח, ת״א 90, S&P 500, דמי ניהול..." class="w-full pr-9 pl-3 py-1.5 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500" />
+        </div>
+
+        <div id="globalFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-filter="all" class="filter-chip px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-900 text-white dark:bg-blue-600">הכל</button>
+          <button type="button" data-filter="israel" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">ישראל</button>
+          <button type="button" data-filter="global" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">עולם</button>
+          <button type="button" data-filter="buy" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">קנייה / הזדמנות</button>
+          <button type="button" data-filter="sell" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">מכירה / אזהרה</button>
+          <button type="button" data-filter="fee" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">שינוי דמי ניהול</button>
+          <button type="button" data-filter="open" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">גישה פתוחה</button>
+          <button type="button" data-filter="paywall" class="filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">למנויים בלבד</button>
+          <button id="togglePromoBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border border-orange-300 dark:border-orange-700 bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 hover:bg-orange-100 transition-colors flex items-center gap-1.5">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+            <span id="togglePromoLabel">חשודות כממומנות: מוצגות</span>
+          </button>
+          <button id="toggleVerifiedBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap border border-slate-300 dark:border-slate-700 bg-white text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:border-blue-400 transition-colors flex items-center gap-1.5">
+            <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+            <span id="toggleVerifiedLabel">רק עם מס׳ נייר מאומת</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 pb-24 md:pb-8 space-y-7">
+
+    <!-- Quick Jump Nav (Exchange-First Order) -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-medium text-slate-600 dark:text-slate-400">
+      <a href="#section-markets" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 whitespace-nowrap">מדדי על</a>
+      <a href="#section-trackers" class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-semibold whitespace-nowrap">השוואת קרנות (ת״א 90 / S&P 500)</a>
+      <a href="#section-ratings" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 whitespace-nowrap">קנייה, מכירה ועלויות</a>
+      <a href="#section-opportunities" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 whitespace-nowrap">הזדמנויות בבורסה</a>
+      <a href="#section-macro" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 whitespace-nowrap">מאקרו ישראל והעולם</a>
+      <a href="#section-private" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 whitespace-nowrap">נכסים לא סחירים</a>
+      <a href="#section-columnists" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 whitespace-nowrap">כתבים נבחרים</a>
+    </nav>
+
+    <!-- Briefing Headline Banner -->
+    <section id="briefingBanner" class="rounded-2xl bg-gradient-to-l from-slate-900 via-slate-800 to-blue-950 text-white p-5 sm:p-6 shadow-md border border-slate-800">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="flex items-center gap-2 text-xs text-blue-300 font-medium">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="bannerDateLabel">מהדורת 24.12.2026</span>
+            <span>·</span>
+            <span>מיקוד בורסה, קרנות, אג״ח ושינויי דמי ניהול</span>
+          </div>
+          <h2 id="bannerHeadline" class="text-xl sm:text-2xl font-bold leading-snug"></h2>
+          <p id="bannerSubline" class="text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="flex flex-wrap md:flex-col gap-2 text-xs shrink-0">
+          <div class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur">
+            <div class="text-slate-300">סך המלצות וניירות במעקב</div>
+            <div id="statTotal" class="text-lg font-bold text-white ltr-num mt-0.5">0</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur">
+            <div class="text-slate-300">התראות שינוי דמי ניהול</div>
+            <div id="statFees" class="text-lg font-bold text-emerald-300 ltr-num mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner 1: Top Market Strip -->
+    <section id="section-markets" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="activity" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          שורת מדדי על (להמחשת פריסה)
+        </h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">שינוי יומי · מוצג לרוחב</span>
+      </div>
+      <div id="marketsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+    </section>
+
+    <!-- Banner 2 (NEW & PRIMARY): Head-to-Head Index Fund / ETF Comparison -->
+    <section id="section-trackers" class="space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-blue-200/80 dark:border-blue-900/70 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+              <i data-lucide="arrow-left-right" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+              השוואת קרנות מחקות וסל על אותו מדד (תשואה ביחס לעלות)
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">זיהוי הקרן היעילה ביותר בתוך כל מדד לפי דמי ניהול, פער עקיבה (Tracking Difference), ושינויי עלות אחרונים — <strong>נתוני דוגמה להמחשת המבנה בלבד</strong></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-1.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5">
+              <span class="text-slate-500 dark:text-slate-400">מיון:</span>
+              <select id="trackerSort" class="bg-transparent font-medium text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer">
+                <option value="efficiency">יעילות תשואה/עלות (הטוב ביותר)</option>
+                <option value="fee">דמי ניהול (מהנמוך לגבוה)</option>
+                <option value="return">תשואה עודפת/פער עקיבה</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Index Tabs -->
+        <div id="trackerIndexTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-index="ta90" class="idx-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-blue-600 text-white shadow-sm">ת״א 90</button>
+          <button type="button" data-index="sp500" class="idx-tab px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">S&amp;P 500</button>
+          <button type="button" data-index="ta35" class="idx-tab px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">ת״א 35 / ת״א 125</button>
+          <button type="button" data-index="bonds" class="idx-tab px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">אג״ח ממשלתי / קונצרני</button>
+        </div>
+
+        <!-- Comparison Table (Desktop) -->
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-right text-xs sm:text-sm min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-xs">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">קרן / מכשיר (דוגמה)</th>
+                <th class="px-3 py-2.5 font-semibold">דמי ניהול (שנתי)</th>
+                <th class="px-3 py-2.5 font-semibold">פער עקיבה (תשואה מול מדד)</th>
+                <th class="px-3 py-2.5 font-semibold">התראת עלות / שינוי</th>
+                <th class="px-3 py-2.5 font-semibold">יתרון / חיסרון</th>
+                <th class="px-3 py-2.5 font-semibold">דירוג יחסי</th>
+                <th class="px-3 py-2.5 font-semibold">מקור</th>
+              </tr>
+            </thead>
+            <tbody id="trackerTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900"></tbody>
+          </table>
+        </div>
+
+        <!-- Comparison Cards (Mobile — zero horizontal scroll) -->
+        <div id="trackerCardsMobile" class="md:hidden space-y-3"></div>
+
+        <div id="trackerTakeaway" class="rounded-xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-900/60 p-3 text-xs text-blue-950 dark:text-blue-200 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- Banner 3: Ratings (Stocks, Bonds, ETFs, Mutual Funds, Fee Changes) -->
+    <section id="section-ratings" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i data-lucide="scale" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+            המלצות קנייה ומכירה + התראות שינוי דמי ניהול
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">מניות, אג״ח, תעודות סל וקרנות נאמנות — כולל דיווחים על הוזלת או העלאת דמי ניהול</p>
+        </div>
+        <div id="assetTypeTabs" class="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium self-start">
+          <button type="button" data-asset="all" class="asset-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">הכל</button>
+          <button type="button" data-asset="מניה" class="asset-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">מניות</button>
+          <button type="button" data-asset="אג״ח" class="asset-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">אג״ח</button>
+          <button type="button" data-asset="תעודת סל" class="asset-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">תעודות סל</button>
+          <button type="button" data-asset="קרן נאמנות" class="asset-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">קרנות נאמנות</button>
+          <button type="button" data-asset="fee_only" class="asset-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">שינוי עלות בלבד</button>
+        </div>
+      </div>
+      <div id="ratingsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Banner 4: Exchange Opportunities -->
+    <section id="section-opportunities" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="radar" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          הזדמנויות בבורסה למעקב (תחזית עלייה מול סיכון)
+        </h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">כל רעיון מוצג עם סיכון עיקרי בצדו</span>
+      </div>
+      <div id="opportunitiesList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Banner 5: Macro (Israel vs Global) -->
+    <section id="section-macro" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="globe-2" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          תמונת מאקרו: ישראל מול העולם
+        </h2>
+        <span id="macroCount" class="text-xs text-slate-500 dark:text-slate-400"></span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              כלכלת ישראל
+            </h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 font-medium">מקורות מקומיים</span>
+          </div>
+          <div id="israelMacroList" class="space-y-3"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              כלכלת העולם
+            </h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 font-medium">מקורות גלובליים</span>
+          </div>
+          <div id="globalMacroList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner 6: Non-tradable / Alternative Assets -->
+    <section id="section-private" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="building-2" class="w-5 h-5 text-violet-600 dark:text-violet-400"></i>
+          נכסים לא סחירים ואלטרנטיביים
+        </h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">נדל״ן, תשתיות, קרנות חוב, PE/VC</span>
+      </div>
+      <div id="privateList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Banner 7: Selected Columnists -->
+    <section id="section-columnists" class="space-y-4 pt-2">
+      <div class="rounded-2xl bg-stone-100/80 dark:bg-slate-900/80 border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+              <i data-lucide="feather" class="w-5 h-5 text-amber-700 dark:text-amber-400"></i>
+              כתבים ופרשנים כלכליים נבחרים — לקריאת עומק
+            </h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">מופרד ויזואלית מחדשות שוטפות כדי להבחין בין דיווח עובדתי ודירוגי בורסה לבין טור דעה</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 font-medium self-start">דעה / פרשנות ממסדית</span>
+        </div>
+        <div id="columnistsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>מבט כלכלי ובורסאי יומי · איסוף אוטומטי מרשימה לבנה בלבד · מידע זה אינו מהווה ייעוץ השקעות או שיווק השקעות</div>
+      <div>כל המספרים והדירוגים בעמוד זה להמחשת האב-טיפוס בלבד</div>
+    </div>
+  </footer>
+
+  <!-- Saved Reading List Modal -->
+  <div id="savedModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="bookmark" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          רשימת קריאה ומעקב שמורה
+        </h3>
+        <button id="closeSavedModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="savedModalBody" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <span>נשמר בדפדפן שלך לצורך בדיקת חוויית הקריאה</span>
+        <button id="clearSavedBtn" type="button" class="text-rose-600 hover:text-rose-700 font-medium">ניקוי הרשימה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Schema / Import Modal -->
+  <div id="jsonModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl w-full max-w-3xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="braces" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+            מבנה קובץ הנתונים היומי (<code class="font-mono text-sm ltr-num">today.json</code>)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">כולל עכשיו גם מערך <code class="font-mono text-xs ltr-num">trackerComparisons</code> להשוואת קרנות על אותו מדד והתראות שינוי דמי ניהול</p>
+        </div>
+        <button id="closeJsonModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1 space-y-3">
+        <textarea id="jsonPreviewArea" rows="16" dir="ltr" class="w-full font-mono text-xs p-3 rounded-xl bg-slate-950 text-emerald-300 border border-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <p id="jsonStatusMsg" class="text-xs hidden"></p>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button id="copyJsonBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700">העתקת JSON</button>
+        <button id="applyJsonBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white">טעינה חיה לדף</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+    <div class="grid grid-cols-5 h-16 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+      <a href="#section-trackers" class="flex flex-col items-center justify-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 active:bg-slate-100 dark:active:bg-slate-800">
+        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+        <span>קרנות</span>
+      </a>
+      <a href="#section-ratings" class="flex flex-col items-center justify-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 active:bg-slate-100 dark:active:bg-slate-800">
+        <i data-lucide="scale" class="w-4 h-4"></i>
+        <span>המלצות</span>
+      </a>
+      <a href="#section-opportunities" class="flex flex-col items-center justify-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 active:bg-slate-100 dark:active:bg-slate-800">
+        <i data-lucide="radar" class="w-4 h-4"></i>
+        <span>הזדמנויות</span>
+      </a>
+      <a href="#section-macro" class="flex flex-col items-center justify-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 active:bg-slate-100 dark:active:bg-slate-800">
+        <i data-lucide="globe-2" class="w-4 h-4"></i>
+        <span>מאקרו</span>
+      </a>
+      <button id="mobileSavedNavBtn" type="button" class="flex flex-col items-center justify-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 active:bg-slate-100 dark:active:bg-slate-800">
+        <i data-lucide="bookmark" class="w-4 h-4"></i>
+        <span>שמורים</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-4 right-4 md:right-auto md:left-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm text-center md:text-right shadow-lg border border-slate-700"></div>
+
+  <script>
+    // Sample archive datasets clearly marked as illustrative prototype data
+    const ARCHIVE_DATA = {
+      '2026-12-24': {
+        dateLabel: 'מהדורת 24.12.2026',
+        headline: 'מוקד הבורסה: זיהוי קרנות יעילות יותר על ת״א 90 ו-S&P 500, שינויי דמי ניהול והמלצות קנייה/מכירה',
+        subline: 'תבנית ממוקדת השקעות סחירות: משווה בין קרנות עוקבות לאותו מדד לפי תשואה ביחס לעלות, מסמנת העלאות והוזלות דמי ניהול, ומצמידה קישור ישיר למקור לכל פריט.',
+        markets: [
+          { name: 'ת״א 35', value: 'דוגמה', change: '+0.4%', up: true },
+          { name: 'ת״א 90', value: 'דוגמה', change: '+0.8%', up: true },
+          { name: 'S&P 500', value: 'דוגמה', change: '+0.6%', up: true },
+          { name: 'Nasdaq', value: 'דוגמה', change: '+0.9%', up: true },
+          { name: 'USD / ILS', value: 'דוגמה', change: '-0.3%', up: false },
+          { name: 'אג״ח 10Y ארה״ב', value: 'דוגמה', change: '+0.04%', up: true },
+          { name: 'תל-בונד 60', value: 'דוגמה', change: '+0.2%', up: true },
+          { name: 'נפט Brent', value: 'דוגמה', change: '-0.8%', up: false }
+        ],
+        trackerComparisons: {
+          ta90: {
+            label: 'ת״א 90',
+            takeaway: 'למה ההשוואה הזו קריטית? בקרנות עוקבות ת״א 90 דמי הניהול לא מספיקים לבד — הסקריפט יבדוק גם את דמי הניהול המשתנים/עלויות מסחר ואת פער העקיבה המצטבר (12/36 חודשים) כדי לאתר מי מביאה תשואה נטו גבוהה יותר ביחס לעלות. כל השורות כאן להמחשת המבנה בלבד.',
+            items: [
+              {
+                id: 'tr-ta90-1',
+                security_id: '5130001 (דוגמה)',
+                copy_value: '5130001',
+                name: 'קרן מחקה ת״א 90 — מנהל א׳ (דוגמה)',
+                fundType: 'קרן מחקה / צוברת',
+                feeNum: 0.00,
+                feeLabel: '0.00% (דוגמה)',
+                trackingDiffNum: -0.12,
+                trackingDiffLabel: '-0.12% (דוגמה)',
+                feeChange: 'הוזלה לדוגמה: דמי ניהול 0% (לעומת 0.08%)',
+                feeChangeType: 'down',
+                proCon: 'יתרון: עלות נומינלית אפסית · חיסרון: חשוב לבדוק עמלת קנייה/מכירה ומרווחים',
+                rankScore: 95,
+                rankLabel: 'יעילה במיוחד',
+                source: 'מאיה / פאנדר',
+                url: 'https://maya.tase.co.il/'
+              },
+              {
+                id: 'tr-ta90-2',
+                security_id: '5130002 (דוגמה)',
+                copy_value: '5130002',
+                name: 'קרן סל ת״א 90 — מנהל ב׳ (דוגמה)',
+                fundType: 'קרן סל סחירה',
+                feeNum: 0.08,
+                feeLabel: '0.08% (דוגמה)',
+                trackingDiffNum: -0.18,
+                trackingDiffLabel: '-0.18% (דוגמה)',
+                feeChange: 'ללא שינוי (יציב שנה)',
+                feeChangeType: 'none',
+                proCon: 'יתרון: סחירות רציפה ונזילות גבוהה · חיסרון: יקרה מעט מקרן מחקה מקבילה',
+                rankScore: 86,
+                rankLabel: 'טובה',
+                source: 'פאנדר / TASE',
+                url: 'https://www.funder.co.il/'
+              },
+              {
+                id: 'tr-ta90-3',
+                security_id: '5130003 (דוגמה)',
+                copy_value: '5130003',
+                name: 'קרן סל ת״א 90 — מנהל ג׳ (דוגמה)',
+                fundType: 'קרן סל סחירה',
+                feeNum: 0.25,
+                feeLabel: '0.25% (דוגמה)',
+                trackingDiffNum: -0.45,
+                trackingDiffLabel: '-0.45% (דוגמה)',
+                feeChange: 'אזהרה לדוגמה: בוטלה הנחת דמי ניהול (+0.15%)',
+                feeChangeType: 'up',
+                proCon: 'יתרון: גודל נכסים גבוה · חיסרון: פער עקיבה ועלות שוחקים תשואה לאורך זמן',
+                rankScore: 58,
+                rankLabel: 'יקרה יחסית',
+                source: 'דיווח מגנ״א / מאיה',
+                url: 'https://maya.tase.co.il/'
+              }
+            ]
+          },
+          sp500: {
+            label: 'S&P 500',
+            takeaway: 'בהשוואת קרנות עוקבות S&P 500 ההבדל האמיתי נובע משלושה גורמים: דמי ניהול, מס דיבידנדים במקור (אירית מול אמריקאית/ישראלית), ונטרול מט״ח. הסקריפט היומי יסמן כל קרן שהעלתה דמי ניהול או פתחה פער שלילי מול המתחרות.',
+            items: [
+              {
+                id: 'tr-sp-1',
+                security_id: 'IE0000000001 (דוגמה)',
+                copy_value: 'IE0000000001',
+                name: 'קרן סל אירית S&P 500 נסחרת ת״א — מנהל א׳ (דוגמה)',
+                fundType: 'ETF אירי (צובר)',
+                feeNum: 0.03,
+                feeLabel: '0.03% (דוגמה)',
+                trackingDiffNum: 0.02,
+                trackingDiffLabel: '+0.02% (דוגמה)',
+                feeChange: 'יציב / תחרותי מאוד',
+                feeChangeType: 'none',
+                proCon: 'יתרון: מיסוי דיבידנד יעיל ועלות מינימלית · חיסרון: חשוף לשינויי שער דולר/שקל',
+                rankScore: 97,
+                rankLabel: 'יעילה במיוחד',
+                source: 'מאיה / Investing',
+                url: 'https://www.investing.com/'
+              },
+              {
+                id: 'tr-sp-2',
+                security_id: '5135001 (דוגמה)',
+                copy_value: '5135001',
+                name: 'קרן מחקה S&P 500 שקלית — מנהל ב׳ (דוגמה)',
+                fundType: 'קרן מחקה (לא מגודרת)',
+                feeNum: 0.05,
+                feeLabel: '0.05% (דוגמה)',
+                trackingDiffNum: -0.22,
+                trackingDiffLabel: '-0.22% (דוגמה)',
+                feeChange: 'הוזלה לדוגמה: ירדה מ-0.12% ל-0.05%',
+                feeChangeType: 'down',
+                proCon: 'יתרון: נוחה לקנייה בשקלים בלי המרת מט״ח · חיסרון: פער עקיבה גדול יותר מחו״ל',
+                rankScore: 84,
+                rankLabel: 'טובה',
+                source: 'פאנדר',
+                url: 'https://www.funder.co.il/'
+              },
+              {
+                id: 'tr-sp-3',
+                security_id: '5135002 (דוגמה)',
+                copy_value: '5135002',
+                name: 'קרן סל S&P 500 מנוטרלת מט״ח — מנהל ג׳ (דוגמה)',
+                fundType: 'קרן סל מנוטרלת',
+                feeNum: 0.25,
+                feeLabel: '0.25% (דוגמה)',
+                trackingDiffNum: -1.10,
+                trackingDiffLabel: '-1.10% (דוגמה)',
+                feeChange: 'אזהרה לדוגמה: עלות גידור + דמי ניהול גבוהים',
+                feeChangeType: 'up',
+                proCon: 'יתרון: מצמצמת תנודתיות דולר · חיסרון: עלות פערי ריבית שוחקת תשואה מצטברת',
+                rankScore: 60,
+                rankLabel: 'עלות גבוהה',
+                source: 'מאיה / פאנדר',
+                url: 'https://maya.tase.co.il/'
+              }
+            ]
+          },
+          ta35: {
+            label: 'ת״א 35 / ת״א 125',
+            takeaway: 'הדוגמה מדגישה את ההבדל בין קרנות סל ומחקות על מדדי דגל מקומיים, בדגש על שינוי דמי ניהול והשפעתו המצטברת על תיק ארוך טווח.',
+            items: [
+              {
+                id: 'tr-ta35-1',
+                name: 'קרן מחקה ת״א 125 — מנהל א׳ (דוגמה)',
+                fundType: 'קרן מחקה / צוברת',
+                feeNum: 0.00,
+                feeLabel: '0.00% (דוגמה)',
+                trackingDiffNum: -0.09,
+                trackingDiffLabel: '-0.09% (דוגמה)',
+                feeChange: 'הוזלה לדוגמה: הורדה ל-0% לשנה הקרובה',
+                feeChangeType: 'down',
+                proCon: 'יתרון: פיזור רחב יותר מת״א 35 בעלות אפסית · חיסרון: לבדוק מועד סיום הטבת ד״נ',
+                rankScore: 94,
+                rankLabel: 'יעילה במיוחד',
+                source: 'פאנדר',
+                url: 'https://www.funder.co.il/'
+              },
+              {
+                id: 'tr-ta35-2',
+                name: 'קרן סל ת״א 35 — מנהל ב׳ (דוגמה)',
+                fundType: 'קרן סל סחירה',
+                feeNum: 0.19,
+                feeLabel: '0.19% (דוגמה)',
+                trackingDiffNum: -0.32,
+                trackingDiffLabel: '-0.32% (דוגמה)',
+                feeChange: 'אזהרה לדוגמה: העלאת ד״נ מ-0.09% ל-0.19%',
+                feeChangeType: 'up',
+                proCon: 'יתרון: נזילות יומית גבוהה · חיסרון: יש חלופות זולות יותר על אותו מדד בדיוק',
+                rankScore: 65,
+                rankLabel: 'שווה להשוות',
+                source: 'מאיה / מגנ״א',
+                url: 'https://maya.tase.co.il/'
+              }
+            ]
+          },
+          bonds: {
+            label: 'אג״ח ממשלתי / קונצרני',
+            takeaway: 'באג״ח, דמי ניהול גבוהים עלולים לבלוע נתח משמעותי מהתשואה השוטפת לפדיון. בטבלה מוצגת ההשוואה לפי עלות, מח״מ ופער עקיבה.',
+            items: [
+              {
+                id: 'tr-bd-1',
+                name: 'קרן מחקה תל-בונד 60 — מנהל א׳ (דוגמה)',
+                fundType: 'צמוד מדד / קונצרני',
+                feeNum: 0.09,
+                feeLabel: '0.09% (דוגמה)',
+                trackingDiffNum: -0.15,
+                trackingDiffLabel: '-0.15% (דוגמה)',
+                feeChange: 'יציב',
+                feeChangeType: 'none',
+                proCon: 'יתרון: עלות נמוכה ופיזור בין 60 סדרות · חיסרון: חשיפה למרווחי אשראי במקרה האטה',
+                rankScore: 90,
+                rankLabel: 'יעילה',
+                source: 'פאנדר / TASE',
+                url: 'https://www.funder.co.il/'
+              },
+              {
+                id: 'tr-bd-2',
+                name: 'קרן אג״ח ממשלתי אקטיבית — מנהל ב׳ (דוגמה)',
+                fundType: 'מנוהלת אקטיבית',
+                feeNum: 0.55,
+                feeLabel: '0.55% (דוגמה)',
+                trackingDiffNum: -0.68,
+                trackingDiffLabel: '-0.68% (דוגמה)',
+                feeChange: 'אזהרה לדוגמה: דמי ניהול גבוהים ביחס לתשואה הצפויה',
+                feeChangeType: 'up',
+                proCon: 'יתרון: ניהול מח״מ דינמי · חיסרון: קושי להכות מדד אחרי ד״נ של מעל 0.5%',
+                rankScore: 52,
+                rankLabel: 'עלות גבוהה',
+                source: 'מאיה / פאנדר',
+                url: 'https://maya.tase.co.il/'
+              }
+            ]
+          }
+        },
+        ratings: [
+          {
+            id: 'r1',
+            region: 'israel',
+            assetType: 'מניה',
+            name: 'דוגמה: סקטור בנקים / ביטוח מקומי',
+            ticker: 'TASE-FIN (דוגמה)',
+            id_verified: false,
+            exchange: 'TASE',
+            currency: 'ILS',
+            stance: 'buy',
+            stanceLabel: 'העלאת המלצה / קנייה',
+            hasFeeChange: false,
+            feeNote: 'מניה ישירה (ללא דמי ניהול)',
+            house: 'מדור שוק ההון — דוגמה',
+            summary: 'תחזית עלייה (דוגמה): שיפור בתשואה על ההון ומכפיל הון אטרקטיבי ביחס לממוצע העשור; סיכון עיקרי: התערבות רגולטורית או האטה בצמיחת האשראי.',
+            access: 'open',
+            url: 'https://www.globes.co.il/'
+          },
+          {
+            id: 'r2',
+            region: 'israel',
+            assetType: 'קרן נאמנות',
+            name: 'דוגמה: קרן כספית שקלית (הורדת דמי ניהול)',
+            ticker: 'FUND-MM (דוגמה)',
+            security_id: '5100000 (דוגמה)',
+            copy_value: '5100000',
+            id_label: 'מס׳ קרן',
+            id_verified: true,
+            exchange: 'TASE',
+            currency: 'ILS',
+            stance: 'buy',
+            stanceLabel: 'אטרקטיבית יותר (עלות)',
+            hasFeeChange: true,
+            feeNote: 'שינוי עלות לדוגמה: הוזלה מ-0.14% ל-0.07%',
+            house: 'דיווח מאיה / פאנדר',
+            summary: 'דיווח שינוי דמי ניהול לדוגמה: ההפחתה מעלה ישירות את התשואה נטו ביחס לקרנות כספיות מתחרות, ללא שינוי ברמת הסיכון.',
+            access: 'open',
+            url: 'https://maya.tase.co.il/'
+          },
+          {
+            id: 'r3',
+            region: 'israel',
+            assetType: 'אג״ח',
+            name: 'דוגמה: אג״ח ממשלתי שקלי במח״מ בינוני',
+            ticker: 'IL-GOV-5Y (דוגמה)',
+            security_id: '1100000 (דוגמה)',
+            copy_value: '1100000',
+            id_label: 'מס׳ נייר',
+            id_verified: true,
+            exchange: 'TASE',
+            currency: 'ILS',
+            stance: 'buy',
+            stanceLabel: 'קנייה / צבירה',
+            hasFeeChange: false,
+            feeNote: 'אג״ח ישירה / קרן מחקה 0.05%',
+            house: 'סקירת מאקרו ואג״ח — דוגמה',
+            summary: 'תחזית לדוגמה: תשואה שוטפת גבוהה עם פוטנציאל רווח הון אם עקום הריבית יירד; סיכון עיקרי: עלייה בגירעון או באינפלציה.',
+            access: 'open',
+            url: 'https://www.boi.org.il/'
+          },
+          {
+            id: 'r4',
+            region: 'global',
+            assetType: 'תעודת סל',
+            name: 'דוגמה: תעודת סל מניות ערך / דיבידנד ארה״ב',
+            ticker: 'ETF-VAL (דוגמה)',
+            security_id: 'IE0000000000 (דוגמה)',
+            copy_value: 'IE0000000000',
+            id_label: 'ISIN',
+            id_verified: true,
+            exchange: 'LSE / TASE',
+            currency: 'USD',
+            stance: 'buy',
+            stanceLabel: 'קנייה / תחזית חיובית',
+            hasFeeChange: true,
+            feeNote: 'שינוי עלות לדוגמה: ד״נ ירדו ב-0.03%',
+            house: 'Reuters / CNBC — דוגמה',
+            summary: 'תחזית לדוגמה: פער תמחור נוח מול ענקיות הטכנולוגיה לצד הורדת דמי ניהול שהופכת את התעודה למשתלמת יותר ביחס למתחרות.',
+            access: 'open',
+            url: 'https://www.cnbc.com/markets/'
+          },
+          {
+            id: 'r5',
+            region: 'israel',
+            assetType: 'תעודת סל',
+            name: 'דוגמה: קרן סל ת״א 90 (העלאת דמי ניהול)',
+            ticker: 'ETF-TA90-C (דוגמה)',
+            security_id: '5120000 (דוגמה)',
+            copy_value: '5120000',
+            id_label: 'מס׳ קרן',
+            id_verified: true,
+            exchange: 'TASE',
+            currency: 'ILS',
+            stance: 'sell',
+            stanceLabel: 'אזהרת עלות / העלאת ד״נ',
+            hasFeeChange: true,
+            feeNote: 'אזהרה לדוגמה: העלאה מ-0.10% ל-0.25%',
+            house: 'דיווח מגנ״א / מאיה',
+            summary: 'התראת עלות לדוגמה: העלאת דמי הניהול שוחקת משמעותית את התשואה לאורך זמן כשקיימות קרנות מחקות זהות על ת״א 90 בעלות נמוכה בהרבה.',
+            access: 'open',
+            url: 'https://maya.tase.co.il/'
+          },
+          {
+            id: 'r6',
+            region: 'global',
+            assetType: 'מניה',
+            name: 'דוגמה: מניית קמעונאות גלובלית בהורדת דירוג',
+            ticker: 'GLB-RET (דוגמה)',
+            security_id: 'RET-EX (דוגמה)',
+            copy_value: 'RET-EX',
+            id_label: 'Ticker',
+            id_verified: true,
+            exchange: 'NYSE',
+            currency: 'USD',
+            stance: 'sell',
+            stanceLabel: 'מכירה / תשואת חסר',
+            hasFeeChange: false,
+            feeNote: 'מניה ישירה',
+            house: 'WSJ / סיקור אנליסטים — דוגמה',
+            summary: 'תחזית שלילית לדוגמה: שחיקת מרווחים בגלל עלויות שכר ולוגיסטיקה, עם הורדת מחיר יעד משני בתי השקעות.',
+            access: 'paywall',
+            url: 'https://www.wsj.com/'
+          },
+          {
+            id: 'r7',
+            region: 'israel',
+            assetType: 'קרן נאמנות',
+            name: 'דוגמה: כתבה על קרן מנוהלת חדשה (חשודה כשיווקית)',
+            ticker: 'FUND-NEW (דוגמה)',
+            id_verified: false,
+            exchange: 'TASE',
+            currency: 'ILS',
+            stance: 'buy',
+            stanceLabel: 'מסומן לבדיקה',
+            hasFeeChange: false,
+            feeNote: 'ד״נ לא מוצגים בכתבה',
+            promo_flag: 'suspected',
+            promo_reason: 'מראיינת רק את מנהל הקרן ללא השוואת דמי ניהול למתחרות וללא ציון סיכונים.',
+            house: 'מדור כלכלי (דוגמה לחשד)',
+            summary: 'דוגמה לאופן שבו המערכת מסמנת כתבה שנשענת על נרטיב יחיד ומדגישה זאת לפני כל החלטת השקעה.',
+            access: 'open',
+            url: 'https://www.globes.co.il/'
+          }
+        ],
+        opportunities: [
+          {
+            id: 'op1',
+            region: 'israel',
+            title: 'החלפת קרן יקרה בקרן זולה על אותו מדד (דוגמה)',
+            catalyst: 'מעבר מקרן בעלות 0.25% לקרן זהה בעלות 0.00%–0.05% משפר תשואה מובטחת (פחות מס אם יש).',
+            risk: 'יש לבדוק אירוע מס במכירה — כדאי בעיקר בהפקדות חדשות או בקופות פטורות.',
+            source: 'מאיה / פאנדר',
+            access: 'open',
+            url: 'https://www.funder.co.il/'
+          },
+          {
+            id: 'op2',
+            region: 'global',
+            title: 'תשתיות חשמל ורשת (דוגמה)',
+            catalyst: 'צבר הזמנות רב-שנתי משדרוג רשתות חשמל וחוות שרתים יוצר צפי הכנסות יציב.',
+            risk: 'מכפילי רווח מתוחים ועיכובי רישוי/שרשרת אספקה בפרויקטים ארוכים.',
+            source: 'CNBC',
+            access: 'open',
+            url: 'https://www.cnbc.com/markets/'
+          },
+          {
+            id: 'op3',
+            region: 'israel',
+            title: 'אג״ח קונצרניות בדירוג גבוה (דוגמה)',
+            catalyst: 'קיבוע תשואה ריאלית לפני הפחתות ריבית עתידיות, עם פיזור רחב במדד תל-בונד.',
+            risk: 'עלייה מחודשת באינפלציה או התרחבות מרווחי אשראי במקרה האטה.',
+            source: 'גלובס',
+            access: 'open',
+            url: 'https://www.globes.co.il/'
+          }
+        ],
+        israelMacro: [
+          {
+            id: 'il-m1',
+            region: 'israel',
+            title: 'הודעות וסקירות מאקרו — בנק ישראל (דוגמה)',
+            summary: 'תקציר 2–3 משפטים מתוך הודעת בנק ישראל על תמונת האינפלציה, הציפיות לריבית וקצב הפעילות המשקית — עם קישור למסמך המלא.',
+            source: 'בנק ישראל',
+            access: 'open',
+            url: 'https://www.boi.org.il/'
+          },
+          {
+            id: 'il-m2',
+            region: 'israel',
+            title: 'תנועת המוסדיים בשוק האג״ח המקומי (דוגמה)',
+            summary: 'תקציר סקירה לדוגמה על המעבר מאג״ח קצרות למח״מ בינוני והשפעתו על התשואות הריאליות.',
+            source: 'גלובס',
+            access: 'paywall',
+            url: 'https://www.globes.co.il/portal/israeleconomy/'
+          }
+        ],
+        globalMacro: [
+          {
+            id: 'gl-m1',
+            region: 'global',
+            title: 'דריכות בשוקי האג״ח והמט״ח לקראת נתוני מאקרו בארה״ב (דוגמה)',
+            summary: 'תקציר לדוגמה על קצב האינפלציה השוטפת, שוק העבודה ותמחור הריבית העתידית.',
+            source: 'Reuters',
+            access: 'open',
+            url: 'https://www.reuters.com/markets/'
+          },
+          {
+            id: 'gl-m2',
+            region: 'global',
+            title: 'עדכון ציפיות רווח לעונת הדוחות הקרובה (דוגמה)',
+            summary: 'תמצית עדכוני תחזיות מרוכזים מחטיבות המחקר של הבנקים הגדולים לפי סקטורים.',
+            source: 'Financial Times',
+            access: 'paywall',
+            url: 'https://www.ft.com/markets'
+          }
+        ],
+        privateAssets: [
+          {
+            id: 'pr1',
+            region: 'israel',
+            category: 'נדל״ן מניב / לוגיסטיקה',
+            stance: 'buy',
+            stanceLabel: 'מגמה חיובית זהירה',
+            title: 'מרלו״גים ותשתיות אחסון באזורי ביקוש (דוגמה)',
+            summary: 'ביקוש יציב לשטחי לוגיסטיקה ותפוסה גבוהה יחסית למשרדים מסורתיים; נדרשת בדיקה של יחסי מינוף ועלויות מימון מחדש.',
+            source: 'כלכליסט',
+            access: 'paywall',
+            url: 'https://www.calcalist.co.il/'
+          },
+          {
+            id: 'pr2',
+            region: 'global',
+            category: 'אשראי פרטי (Private Credit)',
+            stance: 'sell',
+            stanceLabel: 'אזהרה / זהירות נדרשת',
+            title: 'קרנות חוב פרטיות ללא נזילות שוטפת (דוגמה)',
+            summary: 'דגש על שקיפות תמחור הלוואות פרטיות, עמלות גבוהות ותקופות נעילה ממושכות.',
+            source: 'Financial Times',
+            access: 'paywall',
+            url: 'https://www.ft.com/'
+          },
+          {
+            id: 'pr3',
+            region: 'israel',
+            category: 'נדל״ן יזמי (דוגמת חשד)',
+            stance: 'buy',
+            stanceLabel: 'מסומן לבדיקה',
+            title: 'שיווק פרויקט נדל״ן מעבר לים — כתבה חד-צדדית (דוגמה)',
+            promo_flag: 'suspected',
+            promo_reason: 'מציינת תשואה צפויה בלבד ללא חלופות סיכון או חוות דעת שמאי בלתי תלויה.',
+            summary: 'דוגמה להצגת סימון אזהרה בנכסים לא סחירים — המקום שבו תוכן ממומן נפוץ במיוחד.',
+            source: 'מדור נדל״ן (דוגמה לחשד)',
+            access: 'open',
+            url: 'https://www.calcalist.co.il/'
+          }
+        ],
+        columnists: [
+          {
+            id: 'c1',
+            region: 'global',
+            author: 'Matt Levine',
+            outlet: 'Bloomberg — Money Stuff',
+            title: 'הנדסה פיננסית, עסקאות ושוק ההון (דוגמה)',
+            summary: 'פירוק בהיר ומבוסס מסמכים של מבנה עסקאות מורכבות, תמריצים ורגולציה.',
+            access: 'open',
+            url: 'https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine'
+          },
+          {
+            id: 'c2',
+            region: 'israel',
+            author: 'שאול אמסטרדמסקי',
+            outlet: 'כאן חדשות',
+            title: 'תקציב המדינה, פנסיה ומאקרו בגובה העיניים (דוגמה)',
+            summary: 'ניתוחים מבוססי נתונים של תקציב המדינה, מיסוי, פנסיה ויוקר המחיה.',
+            access: 'open',
+            url: 'https://www.kan.org.il/'
+          },
+          {
+            id: 'c3',
+            region: 'global',
+            author: 'Martin Wolf',
+            outlet: 'Financial Times',
+            title: 'מאקרו-כלכלה גלובלית ומדיניות בנקים מרכזיים (דוגמה)',
+            summary: 'מבט אסטרטגי ארוך טווח על חוב ממשלתי, ריביות ריאליות ומבנה הכלכלה העולמית.',
+            access: 'paywall',
+            url: 'https://www.ft.com/martin-wolf'
+          }
+        ]
+      },
+      '2026-12-23': {
+        dateLabel: 'מהדורת 23.12.2026 (ארכיון לדוגמה)',
+        headline: 'ארכיון אתמול: מעבר מהיר בין ימי מסחר היסטוריים והיסטוריית שינויי דמי ניהול',
+        subline: 'בגרסה האוטומטית כל יום יישמר בקובץ נפרד כך שתוכל לראות אילו קרנות הוזילו דמי ניהול ואילו המלצות עבדו לאורך זמן.',
+        markets: [
+          { name: 'ת״א 35', value: 'דוגמה', change: '-0.1%', up: false },
+          { name: 'ת״א 90', value: 'דוגמה', change: '+0.3%', up: true },
+          { name: 'S&P 500', value: 'דוגמה', change: '+0.2%', up: true },
+          { name: 'Nasdaq', value: 'דוגמה', change: '-0.4%', up: false },
+          { name: 'USD / ILS', value: 'דוגמה', change: '+0.2%', up: true },
+          { name: 'אג״ח 10Y ארה״ב', value: 'דוגמה', change: '-0.02%', up: false },
+          { name: 'תל-בונד 60', value: 'דוגמה', change: '+0.1%', up: true },
+          { name: 'נפט Brent', value: 'דוגמה', change: '+0.4%', up: true }
+        ],
+        trackerComparisons: {
+          ta90: {
+            label: 'ת״א 90',
+            takeaway: 'רשומת ארכיון לדוגמה — מאפשרת להשוות דמי ניהול ופער עקיבה בין תאריכים שונים.',
+            items: [
+              {
+                id: 'tr23-ta90-1',
+                name: 'קרן מחקה ת״א 90 — מנהל א׳ (ארכיון)',
+                fundType: 'קרן מחקה',
+                feeNum: 0.08,
+                feeLabel: '0.08% (דוגמה)',
+                trackingDiffNum: -0.19,
+                trackingDiffLabel: '-0.19% (דוגמה)',
+                feeChange: 'לפני ההוזלה לדוגמה',
+                feeChangeType: 'none',
+                proCon: 'יתרון: עקיבה יציבה · חיסרון: הוזלה למחרת לדוגמה',
+                rankScore: 88,
+                rankLabel: 'טובה',
+                source: 'פאנדר',
+                url: 'https://www.funder.co.il/'
+              }
+            ]
+          },
+          sp500: {
+            label: 'S&P 500',
+            takeaway: 'רשומת ארכיון לדוגמה להשוואת קרנות S&P 500.',
+            items: [
+              {
+                id: 'tr23-sp-1',
+                name: 'קרן סל אירית S&P 500 (ארכיון)',
+                fundType: 'ETF אירי',
+                feeNum: 0.03,
+                feeLabel: '0.03% (דוגמה)',
+                trackingDiffNum: 0.01,
+                trackingDiffLabel: '+0.01% (דוגמה)',
+                feeChange: 'יציב',
+                feeChangeType: 'none',
+                proCon: 'יתרון: יעילות מיסוי ועלות · חיסרון: חשיפה למט״ח',
+                rankScore: 96,
+                rankLabel: 'יעילה במיוחד',
+                source: 'Investing',
+                url: 'https://www.investing.com/'
+              }
+            ]
+          },
+          ta35: { label: 'ת״א 35 / ת״א 125', takeaway: 'אין עדכון חריג בארכיון זה.', items: [] },
+          bonds: { label: 'אג״ח ממשלתי / קונצרני', takeaway: 'אין עדכון חריג בארכיון זה.', items: [] }
+        },
+        ratings: [
+          {
+            id: 'r23-1',
+            region: 'global',
+            assetType: 'תעודת סל',
+            name: 'דוגמה מארכיון: תעודת סל מדד עולמי רחב',
+            ticker: 'ETF-WLD (דוגמה)',
+            stance: 'buy',
+            stanceLabel: 'קנייה / החזקת ליבה',
+            hasFeeChange: false,
+            feeNote: 'ד״נ לדוגמה: 0.12%',
+            house: 'מדור תעודות סל — דוגמה',
+            summary: 'דגש על פיזור גיאוגרפי ודמי ניהול מינימליים כעוגן לתיק לטווח ארוך.',
+            access: 'open',
+            url: 'https://www.cnbc.com/markets/'
+          }
+        ],
+        opportunities: [
+          {
+            id: 'op23-1',
+            region: 'israel',
+            title: 'דוחות תעשייה ביטחונית (ארכיון)',
+            catalyst: 'צבר הזמנות גבוה וחוזים רב-שנתיים.',
+            risk: 'תמחור גבוה יחסית ורגישות תקציבית.',
+            source: 'כלכליסט',
+            access: 'paywall',
+            url: 'https://www.calcalist.co.il/'
+          }
+        ],
+        israelMacro: [{ id: 'il-m23-1', region: 'israel', title: 'סיכום מסחר בורסת ת״א (ארכיון)', summary: 'תקציר לדוגמה של יום המסחר הקודם.', source: 'גלובס', access: 'open', url: 'https://www.globes.co.il/' }],
+        globalMacro: [{ id: 'gl-m23-1', region: 'global', title: 'סקירת סגירה וול סטריט (ארכיון)', summary: 'תמצית יומית מ-Reuters.', source: 'Reuters', access: 'open', url: 'https://www.reuters.com/markets/' }],
+        privateAssets: [],
+        columnists: []
+      },
+      '2026-12-22': {
+        dateLabel: 'מהדורת 22.12.2026 (ארכיון לדוגמה)',
+        headline: 'ארכיון שלשום: פתיחת שבוע המסחר והיערכות לנתוני סוף שנה',
+        subline: 'דוגמה נוספת שמראה כיצד שמירת כל מהדורה בפורמט קבוע מאפשרת מעקב נוח לאורך זמן.',
+        markets: [
+          { name: 'ת״א 35', value: 'דוגמה', change: '+0.2%', up: true },
+          { name: 'ת״א 90', value: 'דוגמה', change: '+0.5%', up: true },
+          { name: 'S&P 500', value: 'דוגמה', change: '-0.3%', up: false },
+          { name: 'Nasdaq', value: 'דוגמה', change: '-0.5%', up: false },
+          { name: 'USD / ILS', value: 'דוגמה', change: '0.0%', up: true },
+          { name: 'אג״ח 10Y ארה״ב', value: 'דוגמה', change: '+0.01%', up: true },
+          { name: 'תל-בונד 60', value: 'דוגמה', change: '-0.1%', up: false },
+          { name: 'נפט Brent', value: 'דוגמה', change: '+0.7%', up: true }
+        ],
+        trackerComparisons: {
+          ta90: { label: 'ת״א 90', takeaway: 'במהדורה זו לא דווחו שינויי דמי ניהול חריגים.', items: [] },
+          sp500: { label: 'S&P 500', takeaway: 'במהדורה זו לא דווחו שינויי דמי ניהול חריגים.', items: [] },
+          ta35: { label: 'ת״א 35 / ת״א 125', takeaway: 'אין עדכונים.', items: [] },
+          bonds: { label: 'אג״ח ממשלתי / קונצרני', takeaway: 'אין עדכונים.', items: [] }
+        },
+        ratings: [
+          {
+            id: 'r22-1',
+            region: 'israel',
+            assetType: 'קרן נאמנות',
+            name: 'דוגמה מארכיון: קרן כספית שקלית',
+            ticker: 'FUND-MM (דוגמה)',
+            stance: 'buy',
+            stanceLabel: 'חניה סולידית',
+            hasFeeChange: false,
+            feeNote: 'ד״נ לדוגמה: 0.12%',
+            house: 'מדור קרנות — דוגמה',
+            summary: 'השוואת דמי ניהול ונזילות יומית כחלופה לפיקדון בנקאי קצר טווח.',
+            access: 'open',
+            url: 'https://maya.tase.co.il/'
+          }
+        ],
+        opportunities: [],
+        israelMacro: [{ id: 'il-m22-1', region: 'israel', title: 'פתיחת שבוע המסחר בת״א (ארכיון)', summary: 'דוגמת תקציר לפתיחת שבוע מסחר.', source: 'גלובס', access: 'open', url: 'https://www.globes.co.il/' }],
+        globalMacro: [{ id: 'gl-m22-1', region: 'global', title: 'יומן מאקרו שבועי בעולם (ארכיון)', summary: 'ריכוז ההודעות הצפויות של הבנקים המרכזיים.', source: 'Reuters', access: 'open', url: 'https://www.reuters.com/markets/' }],
+        privateAssets: [],
+        columnists: []
+      }
+    };
+
+    // App State
+    let state = {
+      archiveKey: '2026-12-24',
+      globalFilter: 'all',
+      assetFilter: 'all',
+      hideSuspectedPromo: false,
+      onlyVerifiedId: false,
+      trackerIndex: 'ta90',
+      trackerSort: 'efficiency',
+      search: '',
+      savedIds: {},
+      savedItemsMeta: {},
+      customData: null
+    };
+
+    function loadPersistedState() {
+      try {
+        if (localStorage.getItem('econ_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        const saved = localStorage.getItem('econ_saved_items');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            state.savedIds = parsed.ids || {};
+            state.savedItemsMeta = parsed.meta || {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('econ_saved_items', JSON.stringify({
+          ids: state.savedIds,
+          meta: state.savedItemsMeta
+        }));
+      } catch (e) {}
+    }
+
+    function getCurrentData() {
+      return state.customData || ARCHIVE_DATA[state.archiveKey] || ARCHIVE_DATA['2026-12-24'];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function matchesFilters(item, typeHint) {
+      if (state.hideSuspectedPromo && item.promo_flag === 'suspected') return false;
+      if (state.onlyVerifiedId && typeHint === 'rating' && !item.id_verified) return false;
+      const f = state.globalFilter;
+      if (f === 'israel' && item.region !== 'israel') return false;
+      if (f === 'global' && item.region !== 'global') return false;
+      if (f === 'open' && item.access !== 'open') return false;
+      if (f === 'paywall' && item.access !== 'paywall') return false;
+      if (f === 'fee') {
+        if (!item.hasFeeChange) return false;
+      }
+      if (f === 'buy') {
+        if (typeHint !== 'opportunity' && item.stance !== 'buy') return false;
+      }
+      if (f === 'sell') {
+        if (item.stance !== 'sell') return false;
+      }
+
+      if (typeHint === 'rating') {
+        if (state.assetFilter === 'fee_only' && !item.hasFeeChange) return false;
+        if (state.assetFilter !== 'all' && state.assetFilter !== 'fee_only' && item.assetType !== state.assetFilter) return false;
+      }
+
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        const hay = [
+          item.title, item.name, item.ticker, item.summary, item.source, item.feeNote,
+          item.house, item.author, item.outlet, item.category, item.catalyst, item.risk, item.assetType
+        ].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function accessBadge(access) {
+      if (access === 'open') {
+        return `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">פתוח</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">למנויים</span>`;
+    }
+
+    function copyTextSafe(text, label) {
+      const done = () => showToast(`הועתק: ${label || text}`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    function securityIdBlock(item) {
+      if (!item.id_verified) {
+        return `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-dashed border-slate-300 dark:border-slate-600">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>מס׳ נייר לא אומת — נדרש אימות לפני פעולה</span>
+        </div>`;
+      }
+      const idVal = item.security_id || item.ticker || '';
+      const metaParts = [item.exchange, item.currency].filter(Boolean).join(' · ');
+      return `<div class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200">
+        <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+        <span class="font-medium">${escapeHtml(item.id_label || 'מס׳ נייר')}:</span>
+        <code class="font-mono font-bold ltr-num">${escapeHtml(idVal)}</code>
+        ${metaParts ? `<span class="text-blue-600/80 dark:text-blue-300/80 ltr-num">(${escapeHtml(metaParts)})</span>` : ''}
+        <button type="button" data-copy-sec="${escapeHtml(item.copy_value || idVal)}" class="mr-0.5 px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-semibold inline-flex items-center gap-1 transition-colors" title="העתקת מזהה נייר">
+          <i data-lucide="copy" class="w-3 h-3"></i>
+          <span>העתק</span>
+        </button>
+      </div>`;
+    }
+
+    function promoWarningBlock(item) {
+      if (item.promo_flag !== 'suspected') return '';
+      return `
+        <div class="rounded-lg bg-orange-50 dark:bg-orange-950/45 border border-orange-300/80 dark:border-orange-800 px-2.5 py-2 text-[11px] sm:text-xs text-orange-950 dark:text-orange-200 flex items-start gap-1.5">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5"></i>
+          <div>
+            <strong>חשד לתוכן ממומן / יח״צ:</strong> ${escapeHtml(item.promo_reason || 'חסרים נתונים משווים או התייחסות לסיכונים')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bookmarkBtn(item, labelFallback) {
+      const saved = !!state.savedIds[item.id];
+      const safeId = escapeHtml(item.id);
+      return `<button type="button" data-save-id="${safeId}" data-save-title="${escapeHtml(item.title || item.name || labelFallback)}" data-save-source="${escapeHtml(item.source || item.house || item.outlet || '')}" data-save-url="${escapeHtml(item.url || '#')}" class="save-btn p-1.5 rounded-lg border transition-colors shrink-0 ${saved ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800' : 'text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}" title="${saved ? 'הסר מהשמורים' : 'שמור לקריאה מאוחרת'}">
+        <i data-lucide="${saved ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
+      </button>`;
+    }
+
+    function emptyState(text) {
+      return `<div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-5 text-center text-sm text-slate-500 dark:text-slate-400">${escapeHtml(text)}</div>`;
+    }
+
+    function renderTrackers(data) {
+      const group = (data.trackerComparisons && data.trackerComparisons[state.trackerIndex]) || { label: '', takeaway: '', items: [] };
+      const tbody = document.getElementById('trackerTableBody');
+      const takeaway = document.getElementById('trackerTakeaway');
+      takeaway.textContent = group.takeaway || '';
+
+      let items = [...(group.items || [])];
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        items = items.filter(it => [it.name, it.fundType, it.feeChange, it.proCon, it.source].join(' ').toLowerCase().includes(q));
+      }
+
+      if (state.trackerSort === 'fee') {
+        items.sort((a, b) => a.feeNum - b.feeNum);
+      } else if (state.trackerSort === 'return') {
+        items.sort((a, b) => b.trackingDiffNum - a.trackingDiffNum);
+      } else {
+        items.sort((a, b) => b.rankScore - a.rankScore);
+      }
+
+      const mobileWrap = document.getElementById('trackerCardsMobile');
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">אין נתוני השוואה זמינים לתצוגה במדד זה או בחיפוש הנוכחי.</td></tr>`;
+        if (mobileWrap) mobileWrap.innerHTML = emptyState('אין נתוני השוואה זמינים לתצוגה במדד זה או בחיפוש הנוכחי.');
+        return;
+      }
+
+      tbody.innerHTML = items.map(it => {
+        const feeBadge = it.feeChangeType === 'down'
+          ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+          : it.feeChangeType === 'up'
+          ? 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+        const rankCls = it.rankScore >= 90
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+          : it.rankScore >= 75
+          ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300'
+          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300';
+
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="px-3 py-3">
+              <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(it.name)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(it.fundType)}</div>
+              <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-700 dark:text-slate-300">
+                <span class="ltr-num">${escapeHtml(it.security_id || 'מס׳ קרן לדוגמה')}</span>
+                <button type="button" data-copy-sec="${escapeHtml(it.copy_value || it.security_id || it.id)}" class="text-blue-600 dark:text-blue-400 hover:underline font-sans font-semibold mr-1">העתק</button>
+              </div>
+            </td>
+            <td class="px-3 py-3 font-bold ltr-num text-slate-900 dark:text-white">${escapeHtml(it.feeLabel)}</td>
+            <td class="px-3 py-3 font-semibold ltr-num ${it.trackingDiffNum >= -0.15 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">${escapeHtml(it.trackingDiffLabel)}</td>
+            <td class="px-3 py-3">
+              <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full border ${feeBadge}">${escapeHtml(it.feeChange)}</span>
+            </td>
+            <td class="px-3 py-3 text-xs text-slate-600 dark:text-slate-300 max-w-xs">${escapeHtml(it.proCon)}</td>
+            <td class="px-3 py-3">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${rankCls}">${escapeHtml(it.rankLabel)}</span>
+            </td>
+            <td class="px-3 py-3 whitespace-nowrap">
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                <span>${escapeHtml(it.source)}</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (mobileWrap) {
+        mobileWrap.innerHTML = items.map(it => {
+          const feeBadge = it.feeChangeType === 'down'
+            ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+            : it.feeChangeType === 'up'
+            ? 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+          const rankCls = it.rankScore >= 90
+            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+            : it.rankScore >= 75
+            ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300'
+            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300';
+
+          return `
+            <article class="rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${escapeHtml(it.name)}</h3>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(it.fundType)}</div>
+                  <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 rounded text-slate-700 dark:text-slate-300">
+                    <span class="ltr-num">${escapeHtml(it.security_id || 'מס׳ קרן לדוגמה')}</span>
+                    <button type="button" data-copy-sec="${escapeHtml(it.copy_value || it.security_id || it.id)}" class="text-blue-600 dark:text-blue-400 font-sans font-semibold mr-1">העתק</button>
+                  </div>
+                </div>
+                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${rankCls}">${escapeHtml(it.rankLabel)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center">
+                <div class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 py-2 px-2">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">דמי ניהול (שנתי)</div>
+                  <div class="font-bold text-sm ltr-num text-slate-900 dark:text-white mt-0.5">${escapeHtml(it.feeLabel)}</div>
+                </div>
+                <div class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 py-2 px-2">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">פער עקיבה</div>
+                  <div class="font-bold text-sm ltr-num mt-0.5 ${it.trackingDiffNum >= -0.15 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">${escapeHtml(it.trackingDiffLabel)}</div>
+                </div>
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full border ${feeBadge}">${escapeHtml(it.feeChange)}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(it.proCon)}</p>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-xs">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(it.source)}</span>
+                <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 py-1 px-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/50">
+                  <span>למקור המלא</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderRatingCard(item) {
+      const isBuy = item.stance === 'buy';
+      const stanceCls = isBuy
+        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+        : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border-rose-200 dark:border-rose-800';
+      const feeChip = item.hasFeeChange
+        ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isBuy ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'}">${escapeHtml(item.feeNote)}</span>`
+        : `<span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.feeNote || '')}</span>`;
+      return `
+        <article class="card-hover rounded-2xl bg-white dark:bg-slate-900 border ${item.promo_flag === 'suspected' ? 'border-orange-300 dark:border-orange-700' : item.hasFeeChange ? 'border-blue-300/80 dark:border-blue-800' : 'border-slate-200 dark:border-slate-800'} p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${stanceCls}">${escapeHtml(item.stanceLabel)}</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(item.assetType)}</span>
+                  <span class="text-[11px] text-slate-400 font-mono ltr-num">${escapeHtml(item.ticker)}</span>
+                </div>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${escapeHtml(item.name)}</h3>
+                <div>${securityIdBlock(item)}</div>
+                <div>${feeChip}</div>
+              </div>
+              ${bookmarkBtn(item, item.name)}
+            </div>
+            ${promoWarningBlock(item)}
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.summary)}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-slate-700 dark:text-slate-300">${escapeHtml(item.house)}</span>
+              ${accessBadge(item.access)}
+            </div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">
+              <span>לדיווח המקור</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMacroCard(item) {
+      return `
+        <article class="card-hover rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h4>
+            ${bookmarkBtn(item, 'ידיעת מאקרו')}
+          </div>
+          ${promoWarningBlock(item)}
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.summary)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-slate-700 dark:text-slate-300">${escapeHtml(item.source)}</span>
+              ${accessBadge(item.access)}
+            </div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">
+              <span>למקור המלא</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderOpportunityCard(item) {
+      return `
+        <article class="card-hover rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
+              ${bookmarkBtn(item, item.title)}
+            </div>
+            <div class="space-y-2 text-xs leading-relaxed">
+              <div class="p-2.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/60 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200">
+                <strong class="block mb-0.5">זרז / פוטנציאל:</strong>
+                ${escapeHtml(item.catalyst)}
+              </div>
+              <div class="p-2.5 rounded-lg bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200/60 dark:border-rose-900/60 text-rose-900 dark:text-rose-200">
+                <strong class="block mb-0.5">סיכון עיקרי:</strong>
+                ${escapeHtml(item.risk)}
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-slate-700 dark:text-slate-300">${escapeHtml(item.source)}</span>
+              ${accessBadge(item.access)}
+            </div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">
+              <span>למקור</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPrivateCard(item) {
+      const isBuy = item.stance === 'buy';
+      const stanceCls = isBuy
+        ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+        : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+      return `
+        <article class="card-hover rounded-2xl bg-white dark:bg-slate-900 border border-violet-200/80 dark:border-violet-900/60 p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${stanceCls}">${escapeHtml(item.stanceLabel)}</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">${escapeHtml(item.category)}</span>
+                </div>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
+              </div>
+              ${bookmarkBtn(item, item.title)}
+            </div>
+            ${promoWarningBlock(item)}
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.summary)}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-slate-700 dark:text-slate-300">${escapeHtml(item.source)}</span>
+              ${accessBadge(item.access)}
+            </div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">
+              <span>לסקירה המלאה</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderColumnistCard(item) {
+      return `
+        <article class="card-hover rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700/80 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-amber-800 dark:text-amber-400">${escapeHtml(item.author)}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.outlet)}</div>
+              </div>
+              ${bookmarkBtn(item, item.title)}
+            </div>
+            <h4 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.summary)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100 dark:border-slate-800 text-xs">
+            ${accessBadge(item.access)}
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">
+              <span>לקריאת הטור</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const data = getCurrentData();
+
+      document.getElementById('bannerDateLabel').textContent = data.dateLabel || state.archiveKey;
+      document.getElementById('bannerHeadline').textContent = data.headline || '';
+      document.getElementById('bannerSubline').textContent = data.subline || '';
+
+      const ratingsAll = data.ratings || [];
+      const feeAlertsCount = ratingsAll.filter(r => r.hasFeeChange).length +
+        Object.values(data.trackerComparisons || {}).reduce((acc, g) => acc + (g.items || []).filter(i => i.feeChangeType === 'up' || i.feeChangeType === 'down').length, 0);
+      document.getElementById('statTotal').textContent = ratingsAll.length + (data.opportunities || []).length;
+      document.getElementById('statFees').textContent = feeAlertsCount;
+
+      document.getElementById('marketsGrid').innerHTML = (data.markets || []).map(m => {
+        const cls = m.up
+          ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50'
+          : 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50';
+        return `
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${escapeHtml(m.name)}</div>
+            <div class="flex items-baseline justify-between gap-1 mt-1">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(m.value)}</span>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ltr-num ${cls}">${escapeHtml(m.change)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderTrackers(data);
+
+      const ratings = ratingsAll.filter(i => matchesFilters(i, 'rating'));
+      document.getElementById('ratingsList').innerHTML = ratings.length
+        ? ratings.map(renderRatingCard).join('')
+        : `<div class="md:col-span-2">${emptyState('אין המלצות תואמות לסינון הנוכחי.')}</div>`;
+
+      const opps = (data.opportunities || []).filter(i => matchesFilters(i, 'opportunity'));
+      document.getElementById('opportunitiesList').innerHTML = opps.length
+        ? opps.map(renderOpportunityCard).join('')
+        : `<div class="md:col-span-3">${emptyState('אין הזדמנויות תואמות לסינון הנוכחי.')}</div>`;
+
+      const ilMacro = (data.israelMacro || []).filter(i => matchesFilters(i, 'macro'));
+      const glMacro = (data.globalMacro || []).filter(i => matchesFilters(i, 'macro'));
+      document.getElementById('macroCount').textContent = `מוצגים ${ilMacro.length + glMacro.length} דיווחים`;
+      document.getElementById('israelMacroList').innerHTML = ilMacro.length
+        ? ilMacro.map(renderMacroCard).join('')
+        : emptyState('אין דיווחים תואמים לסינון הנוכחי בישראל.');
+      document.getElementById('globalMacroList').innerHTML = glMacro.length
+        ? glMacro.map(renderMacroCard).join('')
+        : emptyState('אין דיווחים תואמים לסינון הנוכחי בעולם.');
+
+      const priv = (data.privateAssets || []).filter(i => matchesFilters(i, 'private'));
+      document.getElementById('privateList').innerHTML = priv.length
+        ? priv.map(renderPrivateCard).join('')
+        : `<div class="md:col-span-2">${emptyState('אין דיווחי נכסים לא סחירים תואמים לסינון הנוכחי.')}</div>`;
+
+      const cols = (data.columnists || []).filter(i => matchesFilters(i, 'columnist'));
+      document.getElementById('columnistsList').innerHTML = cols.length
+        ? cols.map(renderColumnistCard).join('')
+        : `<div class="md:col-span-3">${emptyState('אין טורי דעה תואמים לסינון הנוכחי.')}</div>`;
+
+      document.getElementById('savedCount').textContent = Object.keys(state.savedIds).length;
+
+      const suspectedCount = [
+        ...(data.ratings || []),
+        ...(data.israelMacro || []),
+        ...(data.globalMacro || []),
+        ...(data.privateAssets || [])
+      ].filter(i => i.promo_flag === 'suspected').length;
+      const toggleBtn = document.getElementById('togglePromoBtn');
+      const toggleLabel = document.getElementById('togglePromoLabel');
+      if (toggleBtn && toggleLabel) {
+        if (state.hideSuspectedPromo) {
+          toggleLabel.textContent = `מוסתרות ${suspectedCount} חשודות`;
+          toggleBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border border-orange-500 bg-orange-600 text-white hover:bg-orange-700 transition-colors flex items-center gap-1.5';
+        } else {
+          toggleLabel.textContent = `חשודות כממומנות (${suspectedCount}): מוצגות`;
+          toggleBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border border-orange-300 dark:border-orange-700 bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 hover:bg-orange-100 transition-colors flex items-center gap-1.5';
+        }
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === state.globalFilter;
+        btn.className = active
+          ? 'filter-chip px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-900 text-white dark:bg-blue-600'
+          : 'filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300';
+      });
+
+      document.querySelectorAll('.asset-tab').forEach(btn => {
+        const active = btn.dataset.asset === state.assetFilter;
+        btn.className = active
+          ? 'asset-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm font-semibold'
+          : 'asset-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      document.querySelectorAll('.idx-tab').forEach(btn => {
+        const active = btn.dataset.index === state.trackerIndex;
+        btn.className = active
+          ? 'idx-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-blue-600 text-white shadow-sm'
+          : 'idx-tab px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300';
+      });
+
+      const vBtn = document.getElementById('toggleVerifiedBtn');
+      const vLbl = document.getElementById('toggleVerifiedLabel');
+      if (vBtn && vLbl) {
+        if (state.onlyVerifiedId) {
+          vLbl.textContent = 'מוצגים רק עם מס׳ נייר מאומת';
+          vBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center gap-1.5';
+        } else {
+          vLbl.textContent = 'רק עם מס׳ נייר מאומת';
+          vBtn.className = 'px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap border border-slate-300 dark:border-slate-700 bg-white text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:border-blue-400 transition-colors flex items-center gap-1.5';
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderSavedModal() {
+      const body = document.getElementById('savedModalBody');
+      const ids = Object.keys(state.savedIds);
+      if (!ids.length) {
+        body.innerHTML = emptyState('עדיין לא שמרת ניירות או כתבות. לחץ על סמל הסימנייה בכל כרטיס כדי לשמור למעקב.');
+        return;
+      }
+      body.innerHTML = ids.map(id => {
+        const meta = state.savedItemsMeta[id] || { title: id, source: '', url: '#' };
+        return `
+          <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="space-y-1 min-w-0">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">${escapeHtml(meta.title)}</div>
+              <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <span>${escapeHtml(meta.source)}</span>
+                <a href="${escapeHtml(meta.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+                  לפתיחה <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+            <button type="button" data-remove-saved="${escapeHtml(id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="הסרה">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function bindEvents() {
+      document.getElementById('archiveSelect').addEventListener('change', e => {
+        state.customData = null;
+        state.archiveKey = e.target.value;
+        renderAll();
+        showToast('המהדורה עודכנה: ' + e.target.value);
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('toggleVerifiedBtn').addEventListener('click', () => {
+        state.onlyVerifiedId = !state.onlyVerifiedId;
+        renderAll();
+        showToast(state.onlyVerifiedId ? 'מוצגות רק המלצות עם מספר נייר מאומת' : 'מוצגות כל ההמלצות (כולל ללא מזהה מאומת)');
+      });
+
+      document.getElementById('togglePromoBtn').addEventListener('click', () => {
+        state.hideSuspectedPromo = !state.hideSuspectedPromo;
+        renderAll();
+        showToast(state.hideSuspectedPromo ? 'כתבות חשודות כממומנות הוסתרו' : 'כתבות חשודות מוצגות עם תגית אזהרה');
+      });
+
+      document.getElementById('globalFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        state.globalFilter = btn.dataset.filter;
+        renderAll();
+      });
+
+      document.getElementById('assetTypeTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.asset-tab');
+        if (!btn) return;
+        state.assetFilter = btn.dataset.asset;
+        renderAll();
+      });
+
+      document.getElementById('trackerIndexTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.idx-tab');
+        if (!btn) return;
+        state.trackerIndex = btn.dataset.index;
+        renderAll();
+      });
+
+      document.getElementById('trackerSort').addEventListener('change', e => {
+        state.trackerSort = e.target.value;
+        renderAll();
+      });
+
+      document.addEventListener('click', e => {
+        const copyBtn = e.target.closest('[data-copy-sec]');
+        if (copyBtn) {
+          copyTextSafe(copyBtn.dataset.copySec, copyBtn.dataset.copySec);
+          return;
+        }
+        const saveBtn = e.target.closest('.save-btn');
+        if (saveBtn) {
+          const id = saveBtn.dataset.saveId;
+          if (state.savedIds[id]) {
+            delete state.savedIds[id];
+            delete state.savedItemsMeta[id];
+            showToast('הוסר מרשימת המעקב');
+          } else {
+            state.savedIds[id] = true;
+            state.savedItemsMeta[id] = {
+              title: saveBtn.dataset.saveTitle,
+              source: saveBtn.dataset.saveSource,
+              url: saveBtn.dataset.saveUrl
+            };
+            showToast('נשמר לרשימת המעקב');
+          }
+          persistSaved();
+          renderAll();
+          return;
+        }
+
+        const remBtn = e.target.closest('[data-remove-saved]');
+        if (remBtn) {
+          const id = remBtn.dataset.removeSaved;
+          delete state.savedIds[id];
+          delete state.savedItemsMeta[id];
+          persistSaved();
+          renderSavedModal();
+          renderAll();
+        }
+      });
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('econ_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      const savedModal = document.getElementById('savedModal');
+      const openSaved = () => {
+        renderSavedModal();
+        savedModal.classList.remove('hidden');
+      };
+      document.getElementById('openSavedBtn').addEventListener('click', openSaved);
+      document.getElementById('mobileSavedNavBtn').addEventListener('click', openSaved);
+      document.getElementById('closeSavedModal').addEventListener('click', () => savedModal.classList.add('hidden'));
+      savedModal.addEventListener('click', e => {
+        if (e.target === savedModal) savedModal.classList.add('hidden');
+      });
+      document.getElementById('clearSavedBtn').addEventListener('click', () => {
+        state.savedIds = {};
+        state.savedItemsMeta = {};
+        persistSaved();
+        renderSavedModal();
+        renderAll();
+        showToast('הרשימה נוקתה');
+      });
+
+      const jsonModal = document.getElementById('jsonModal');
+      const jsonArea = document.getElementById('jsonPreviewArea');
+      const jsonMsg = document.getElementById('jsonStatusMsg');
+      document.getElementById('openJsonBtn').addEventListener('click', () => {
+        jsonArea.value = JSON.stringify(getCurrentData(), null, 2);
+        jsonMsg.classList.add('hidden');
+        jsonModal.classList.remove('hidden');
+      });
+      document.getElementById('closeJsonModal').addEventListener('click', () => jsonModal.classList.add('hidden'));
+      jsonModal.addEventListener('click', e => {
+        if (e.target === jsonModal) jsonModal.classList.add('hidden');
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(jsonArea.value).then(() => showToast('ה-JSON הועתק')).catch(() => {
+            jsonArea.select();
+            document.execCommand('copy');
+            showToast('ה-JSON הועתק');
+          });
+        } else {
+          jsonArea.select();
+          document.execCommand('copy');
+          showToast('ה-JSON הועתק');
+        }
+      });
+
+      document.getElementById('applyJsonBtn').addEventListener('click', () => {
+        try {
+          state.customData = JSON.parse(jsonArea.value);
+          jsonMsg.textContent = 'הנתונים נטענו בהצלחה!';
+          jsonMsg.className = 'text-xs text-emerald-600 dark:text-emerald-400';
+          jsonMsg.classList.remove('hidden');
+          renderAll();
+          setTimeout(() => jsonModal.classList.add('hidden'), 600);
+        } catch (err) {
+          jsonMsg.textContent = 'שגיאה בפענוח JSON: ' + err.message;
+          jsonMsg.className = 'text-xs text-rose-600 dark:text-rose-400';
+          jsonMsg.classList.remove('hidden');
+        }
+      });
+    }
+
+    loadPersistedState();
+    bindEvents();
+    renderAll();
+
+    // ב-GitHub Pages טוען אוטומטית את data/today.json שנוצר על ידי הסקריפט היומי
+    fetch('./data/today.json', { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(liveData => {
+        if (liveData && liveData.headline && Array.isArray(liveData.markets)) {
+          state.customData = liveData;
+          renderAll();
+        }
+      })
+      .catch(() => { /* פתיחה מקומית ללא שרת: נשאר עם נתוני הדוגמה */ });
+  </script>
+</body>
+</html>

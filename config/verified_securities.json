@@ -1,0 +1,12 @@
+{
+  "_comment": "מילון אימות רשמי למספרי נייר/ISIN/Ticker. הסקריפט לא ממציא מספרים - רק מה שמופיע כאן יסומן id_verified=true.",
+  "by_ticker_or_name": {
+    "EXAMPLE_ONLY": {
+      "security_id": "0000000",
+      "id_label": "מס׳ נייר",
+      "exchange": "TASE",
+      "currency": "ILS",
+      "note": "רשומת דוגמה בלבד - החלף בנתונים מאומתים ממאיה/TASE"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "הגדרות שליחת מייל. שעת ההרצה בפועל (cron) נקבעת בקובץ .github/workflows/daily.yml.",
+  "send_email_enabled": false,
+  "recipients": [
+    "your-email@example.com"
+  ],
+  "subject_prefix": "מבט כלכלי ובורסאי יומי",
+  "site_url": "https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/",
+  "hide_suspected_promo_in_email": true,
+  "max_items_per_email_section": 4
+}
