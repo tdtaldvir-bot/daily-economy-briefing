@@ -1,12 +1,24 @@
 """איסוף RSS מרשימה לבנה בלבד וסינון שכבה ראשונה נגד פרסום מפורש."""
 from __future__ import annotations
 
+import html
 import json
+import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 USER_AGENT = "Mozilla/5.0 (compatible; DailyEconomyBriefing/1.0)"
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _clean_text(value: str) -> str:
+    if not value:
+        return ""
+    text = html.unescape(value)
+    text = TAG_RE.sub(" ", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def load_sources(config_path: Path) -> dict:
@@ -23,18 +35,17 @@ def _parse_rss(xml_bytes: bytes, source_meta: dict, category: str, block_keyword
     blocked = 0
     root = ET.fromstring(xml_bytes)
 
-    # תומך גם ב-RSS 2.0 (item) וגם ב-Atom (entry)
     entries = root.findall(".//item")
     if not entries:
         entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
 
     for entry in entries[:limit]:
-        title = (entry.findtext("title") or entry.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
-        desc = (
+        title = _clean_text(entry.findtext("title") or entry.findtext("{http://www.w3.org/2005/Atom}title") or "")
+        desc = _clean_text(
             entry.findtext("description")
             or entry.findtext("{http://www.w3.org/2005/Atom}summary")
             or ""
-        ).strip()
+        )
         link = (entry.findtext("link") or "").strip()
         if not link:
             link_el = entry.find("{http://www.w3.org/2005/Atom}link")
