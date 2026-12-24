@@ -1,20 +1,20 @@
 {
   "dateIso": "2026-12-24",
   "dateLabel": "מהדורת 24.12.2026",
-  "headline": "סקירת מאקרו ובורסה: השווקים נערכים לראלי סנטה קלאוס, הבורסה המקומית במגמה חיובית",
-  "subline": "המסחר בוול סטריט מתאושש לקראת תקופת החגים, בעוד שבשוק המקומי בולטות עסקאות רכישה והיערכות לשינויים בסביבת הריבית והחיסכון לטווח ארוך.",
-  "blockedCount": 1,
+  "headline": "סיכום בורסאי יומי — עדכון מקורות ראשוני",
+  "subline": "כשל זמני ב-Gemini API (gemini-2.5-flash-lite: HTTP 404)",
+  "blockedCount": 2,
   "markets": [
     {
       "name": "S&P 500",
-      "value": "7,433.80",
-      "change": "+0.75%",
+      "value": "7,430.93",
+      "change": "+0.71%",
       "up": true
     },
     {
       "name": "Nasdaq",
-      "value": "25,211.54",
-      "change": "+0.73%",
+      "value": "25,187.15",
+      "change": "+0.63%",
       "up": true
     },
     {
@@ -31,20 +31,20 @@
     },
     {
       "name": "אג״ח 10Y ארה״ב",
-      "value": "5.04",
-      "change": "+0.16%",
+      "value": "5.03",
+      "change": "+0.00%",
       "up": true
     },
     {
       "name": "זהב",
-      "value": "3,648.10",
-      "change": "+0.82%",
+      "value": "3,646.70",
+      "change": "+0.78%",
       "up": true
     },
     {
       "name": "נפט Brent",
-      "value": "88.24",
-      "change": "-2.66%",
+      "value": "88.22",
+      "change": "-2.68%",
       "up": false
     }
   ],
@@ -272,119 +272,78 @@
       ]
     }
   },
-  "ratings": [
-    {
-      "id": "rating-1",
-      "region": "global",
-      "assetType": "מניה",
-      "name": "Costco Wholesale",
-      "ticker": "COST",
-      "stance": "buy",
-      "stanceLabel": "העלאת מחיר יעד",
-      "hasFeeChange": false,
-      "feeNote": "",
-      "house": "CNBC Markets",
-      "summary": "החברה מפגינה התאוששות יציבה בנתוני המכירות והביצועים התפעוליים, מה שהוביל להעלאת מחיר היעד. הסיכון המרכזי טמון במכפילי הרווח הגבוהים ורגישות הצרכן להאטה כלכלית רחבה.",
-      "access": "open",
-      "url": "https://www.cnbc.com/investingclub/2026/12/10/costco-keeps-its-comeback-alive-and-were-raising-our-price-target-after-a-solid-quarter.html",
-      "promo_flag": "clean",
-      "promo_reason": "",
-      "id_verified": false
-    },
-    {
-      "id": "rating-2",
-      "region": "global",
-      "assetType": "מניה",
-      "name": "Nike",
-      "ticker": "NKE",
-      "stance": "sell",
-      "stanceLabel": "חולשה בתוצאות",
-      "hasFeeChange": false,
-      "feeNote": "",
-      "house": "CNBC Markets",
-      "summary": "נייקי רושמת פספוס בתחזיות הרווח וההכנסות לצד ירידה במכירות בכל השווקים המרכזיים במהלך תהליך ההבראה תחת המנכ\"ל החדש. הסיכון העיקרי הוא קצב איטי מדי בשיקום נתחי השוק מול מתחרות צומחות.",
-      "access": "open",
-      "url": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
-      "promo_flag": "clean",
-      "promo_reason": "",
-      "id_verified": false
-    }
-  ],
-  "opportunities": [
-    {
-      "id": "opp-1",
-      "region": "israel",
-      "title": "רכישת יאנגו דלי על ידי קבוצת פז",
-      "catalyst": "שילוב הפעילות במערכי הרכש וההפצה של פז במחיר נמוך יחסית (כ-17 מיליון שקל) עשוי להוביל לאיזון פיננסי מהיר.",
-      "risk": "פעילות הפסדית בהיקף של עשרות מיליוני שקלים בשנה המחייבת מהפך תפעולי משמעותי בשוק תחרותי צפוף.",
-      "source": "גלובס - שוק ההון",
-      "access": "paywall",
-      "url": "https://www.globes.co.il/news/article.aspx?did=1001568813#utm_source=RSS"
-    },
-    {
-      "id": "opp-2",
-      "region": "global",
-      "title": "שותפות Darden Restaurants עם Uber Eats",
-      "catalyst": "צמיחה של 3% במכירות חנויות זהות ברבעון וחיזוק ערוצי המשלוחים דרך שיתוף הפעולה.",
-      "risk": "שחיקת רווחיות גולמית בשל עמלות פלטפורמות המשלוח והוצאות תפעול עולות.",
-      "source": "CNBC Markets",
-      "access": "open",
-      "url": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html"
-    }
-  ],
+  "ratings": [],
+  "opportunities": [],
   "israelMacro": [
     {
-      "id": "il-macro-1",
+      "id": "raw-0",
       "region": "israel",
-      "title": "לנווט בסבך התחזיות: איפה טמונה ההזדמנות למשקיעים הסולידיים ב-2027",
-      "summary": "הסימנים מתרבים לכך שעידן הורדות הריבית בישראל מתקרב לסיומו, מה שמצריך בחינה מחודשת של החזקה בקרנות כספיות לעומת מעבר לאג\"ח ארוכות. האינפלציה הנמוכה יוצרת עיוותים ומציעה הזדמנויות נקודתיות בשוק האג\"ח המקומי, המצריכות הערכת סיכונים קפדנית מצד המשקיעים הסולידיים.",
-      "source": "גלובס - שוק ההון",
+      "title": "אריק שטילמן נגד דנה עזריאלי: מי ניצח את \"סערת המרפסת\"?",
+      "summary": "החלטת עזריאלי לאסור על נתניהו לנאום ממשרדי ראפיד הציתה סערה תקשורתית שגלשה במהרה לרשתות החברתיות • לבקשת גלובס, חברת המחקר סקופר בדקה את השיח והנרטיבים שעלו • בין הממצאים: למרות שראפיד זכתה ליותר תמיכה (33% מול 8%), שני המותגים ספגו ביקורת משמעותית",
+      "source": "גלובס - ראשי",
       "access": "paywall",
-      "url": "https://www.globes.co.il/news/article.aspx?did=1001568760#utm_source=RSS",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568940#utm_source=RSS",
       "promo_flag": "clean",
       "promo_reason": ""
     },
     {
-      "id": "il-macro-2",
+      "id": "raw-1",
       "region": "israel",
-      "title": "מה שלא יקרה, בשנה הקרובה קרן ההשתלמות שלכם תהיה שווה פחות",
-      "summary": "השינויים הצפויים בשוק ההון ובסביבת המאקרו צפויים להפעיל לחץ על תשואות קרנות ההשתלמות בשנה הקרובה, בלי קשר לשינויי מיסוי עתידיים. מדובר באתגר רוחבי לכלל החוסכים המחייב התאמה של פרופיל הסיכון בתיק ההשקעות האישי.",
+      "title": "השב\"כ מזהיר: מאמצים איראניים להניע אלימות בחסות המחאה",
+      "summary": "דיווחים בלבנון: צה\"ל תקף בדרום המדינה • טראמפ ואיזנקוט סיכמו: אלו הקווים האדומים באיראן • כמחצית מהעצורים בהפגנות נגד הממשלה הם קטינים; בכיר במשטרה: \"איילון - שדה קרב\" • המצור הימי על איראן הביא לעצירה כמעט מוחלטת של יצוא הנפט הגולמי שלה • סעודיה: אזעקות הופעלו במזרח הממלכה • עדכונים שוטפים",
       "source": "גלובס - ראשי",
       "access": "paywall",
-      "url": "https://www.globes.co.il/news/article.aspx?did=1001568894#utm_source=RSS",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568802#utm_source=RSS",
       "promo_flag": "clean",
       "promo_reason": ""
-    }
-  ],
-  "globalMacro": [
+    },
     {
-      "id": "global-macro-1",
-      "region": "global",
-      "title": "המבחן הגדול של וול סטריט מתחיל היום",
-      "summary": "וול סטריט פותחת את תקופת 'ראלי סנטה קלאוס' המסורתית על רקע נתוני מאקרו מעורבים וסטטיסטיקה מאתגרת בשלוש השנים האחרונות. אי-מימוש המגמה החיובית עלול לשבור שיאים היסטוריים שליליים ולשמש אינדיקטור מוקדם למגמה בשווקים ב-2027.",
-      "source": "גלובס - שוק ההון",
-      "access": "paywall",
-      "url": "https://www.globes.co.il/news/article.aspx?did=1001568812#utm_source=RSS",
-      "promo_flag": "clean",
-      "promo_reason": ""
-    }
-  ],
-  "privateAssets": [
-    {
-      "id": "pa-1",
+      "id": "raw-2",
       "region": "israel",
-      "category": "נדל\"ן ויזמות",
-      "stance": "sell",
-      "stanceLabel": "סיכון אשראי",
-      "title": "קשיים פיננסיים ביזמית הנדל\"ן א.ש. יגל",
-      "summary": "חברת הלוגיסטיקה והמימון אי.טי.ג'ي.איי דיווחה על קשיים בגביית חוב משמעותי מיזמית הנדל\"ן הבונה מאות יחידות דיור, המצויה במגעים להסדרי חוב מול הבנקים המממנים. המצב משקף את הלחצים המבניים בענף הנדל\"ן והבנייה המקומי.",
-      "source": "גלובס - שוק ההון",
+      "title": "חשבונות \"התאפסו\" בטעות. תקלת תצוגה בלאומי טרייד",
+      "summary": "מנכ\"ל בנק לאומי אישר הערב את התקלה ואמר שלא מדובר במתקפת סייבר",
+      "source": "גלובס - ראשי",
       "access": "paywall",
-      "url": "https://www.globes.co.il/news/article.aspx?did=1001568768#utm_source=RSS",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569030#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-3",
+      "region": "israel",
+      "title": "שפל של 72 שנה: הנתון ההיסטורי שמאותת על שינוי כיוון בארה\"ב",
+      "summary": "מאזן הגירה שלילי בארה\"ב לראשונה זה 72 שנה • מתקפת סייבר חריגה הובילה השבוע למראות משונים ומבצעי חיסול מאולתרים באוסטרליה • ואיך הגיבו בטאיוואן לפליטת הפה של טראמפ? • זום גלובלי",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568873#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-4",
+      "region": "israel",
+      "title": "השגריר הצרפתי לשעבר: \"הפחד הישראלי אמיתי, אבל אין דבר כזה ביטחון מוחלט\"",
+      "summary": "ז'ראר ארו, שכיהן כשגריר צרפת בישראל, בארה\"ב ובאו\"ם וניווט את שיחות הגרעין עם איראן, מנסה לפצח בספרו החדש את הפער בין העוצמה הצבאית הישראלית לחרדה הקיומית שלה • בראיון מפוכח הוא מבקר את אוסלו, מנתח את \"הברית המוזרה\" בין השמאל הרדיקלי בצרפת לאסלאם, ומודה: \"במדיניות חוץ בוחרים בין פתרונות גרועים\"",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568956#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "raw-5",
+      "region": "israel",
+      "title": "מושיק רוט חתום על הארוחה היקרה בישראל: מה אוכלים ב־1,900 שקל?",
+      "summary": "השף מעוטר המישלן משיק בתל אביב ארוחה חדשה בת 14 מנות במחיר של 1,900 שקל לסועד, לפני יין, והוא לא מתכוון להתנצל • בשיחה עם גלובס הוא מפרק את מחיר הארוחה, מדבר על התבגרות הקהל הישראלי ומסביר למה הטרואר שלו משתרע בין הים הצפוני ללבנט",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001568922#utm_source=RSS",
       "promo_flag": "clean",
       "promo_reason": ""
     }
   ],
+  "globalMacro": [],
+  "privateAssets": [],
   "columnists": [
     {
       "id": "col-0",
