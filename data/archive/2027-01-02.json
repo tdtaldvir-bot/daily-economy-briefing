@@ -1,0 +1,504 @@
+{
+  "dateIso": "2027-01-02",
+  "dateLabel": "מהדורת 02.01.2027",
+  "headline": "מתקפה משולבת באיראן וטלטלה בחוק ההסדרים",
+  "subline": "ישראל וארה\"ב תקפו מתקני גרעין באיראן תוך סגירת המרחב האווירי, בעוד טיוטת חוק ההסדרים מאיימת לשנות את כללי המס בירושות והפנסיה.",
+  "blockedCount": 0,
+  "markets": [
+    {
+      "name": "S&P 500",
+      "value": "7,265.61",
+      "change": "-0.90%",
+      "up": false
+    },
+    {
+      "name": "Nasdaq",
+      "value": "24,493.17",
+      "change": "-0.96%",
+      "up": false
+    },
+    {
+      "name": "ת״א 125",
+      "value": "4,088.40",
+      "change": "-0.06%",
+      "up": false
+    },
+    {
+      "name": "USD / ILS",
+      "value": "3.33",
+      "change": "+0.62%",
+      "up": true
+    },
+    {
+      "name": "אג״ח 10Y ארה״ב",
+      "value": "5.20",
+      "change": "+2.85%",
+      "up": true
+    }
+  ],
+  "trackerComparisons": {
+    "ta90": {
+      "label": "ת״א 90",
+      "takeaway": "MTF מחקה ת״א 90 (5130620) היא הזולה ביותר בעלות כוללת (0.13%). קסם ETF (1146331) מאפשרת מסחר תוך-יומי אך בעלות קבועה גבוהה משמעותית.",
+      "items": [
+        {
+          "id": "5130620",
+          "name": "MTF מחקה ת\"א 90 (מגדל)",
+          "security_id": "5130620",
+          "copy_value": "5130620",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.13,
+          "feeLabel": "0.10% + נאמנות 0.03%",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: העלות הכוללת הנמוכה בקבוצה (0.13%). חיסרון: מסחר לפי שער סוף יום בלבד.",
+          "rankScore": 92,
+          "rankLabel": "זולה בקבוצה",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5130620"
+        },
+        {
+          "id": "5130919",
+          "name": "אי.בי.אי. מחקה ת\"א 90 (4A)",
+          "security_id": "5130919",
+          "copy_value": "5130919",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.22,
+          "feeLabel": "0.20% + נאמנות 0.02%",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: דמי נאמנות נמוכים (0.02%). חיסרון: דמי ניהול כפולים מ-MTF.",
+          "rankScore": 76,
+          "rankLabel": "בינוני",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5130919"
+        },
+        {
+          "id": "1146331",
+          "name": "קסם ETF ת\"א 90 (4A)",
+          "security_id": "1146331",
+          "copy_value": "1146331",
+          "fundType": "קרן סל",
+          "feeNum": 0.61,
+          "feeLabel": "0.60% + נאמנות 0.01% (משתנים: 0.1%)",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "לבדוק דמי ניהול משתנים",
+          "feeChangeType": "up",
+          "proCon": "יתרון: מסחר תוך-יומי רציף כמו מניה. חיסרון: דמי ניהול קבועים גבוהים מאוד ביחס לקרנות מחקות.",
+          "rankScore": 48,
+          "rankLabel": "יקרה (ETF)",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/tradedfund/quote/generalview/1146331"
+        }
+      ]
+    },
+    "sp500": {
+      "label": "S&P 500",
+      "takeaway": "הראל (5129275) ו-MTF (5122627) גובות 0% דמי ניהול (רק נאמנות 0.02%–0.03%). שימו לב שכל שלוש הקרנות חשופות לשער הדולר.",
+      "items": [
+        {
+          "id": "5129275",
+          "name": "הראל מחקה S&P 500 (4D)",
+          "security_id": "5129275",
+          "copy_value": "5129275",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.02,
+          "feeLabel": "0% + נאמנות 0.02%",
+          "trackingDiffNum": 11.76,
+          "trackingDiffLabel": "תשואה 12 ח׳: +11.76% (לפני השוואת מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: הגדולה (3.89 מיליארד ₪) והזולה בנאמנות (0.02%). חיסרון: חשופה לדולר; שער סוף יום.",
+          "rankScore": 96,
+          "rankLabel": "היעילה בקבוצה",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5129275"
+        },
+        {
+          "id": "5122627",
+          "name": "MTF מחקה S&P 500 (מגדל)",
+          "security_id": "5122627",
+          "copy_value": "5122627",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.03,
+          "feeLabel": "0% + נאמנות 0.03%",
+          "trackingDiffNum": 11.61,
+          "trackingDiffLabel": "תשואה שנה: +11.61% (נכון ל-17/12/2026)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: דמי ניהול 0% ונכסים של 2.42 מיליארד ₪. חיסרון: נאמנות 0.03% (מעל הראל); חשופה לדולר.",
+          "rankScore": 92,
+          "rankLabel": "כדאית מאוד",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5122627"
+        },
+        {
+          "id": "5113998",
+          "name": "תכלית S&P 500 TTF",
+          "security_id": "5113998",
+          "copy_value": "5113998",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.33,
+          "feeLabel": "0.30% + נאמנות 0.03%",
+          "trackingDiffNum": 0,
+          "trackingDiffLabel": "לבדיקה מול מדד ייחוס / מאיה",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: קרן ותיקה. חיסרון: דמי ניהול גבוהים (0.30%) ביחס לאלטרנטיבות 0% באותו מדד.",
+          "rankScore": 52,
+          "rankLabel": "יקרה משמעותית",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5113998"
+        }
+      ]
+    },
+    "ta35": {
+      "label": "ת״א 35 / ת״א 125",
+      "takeaway": "הראל מחקה ת״א 125 (5122510) מובילה בעלות כוללת של 0.02% בלבד לעומת 0.10% ב-MTF (5109889).",
+      "items": [
+        {
+          "id": "5122510",
+          "name": "הראל מחקה ת\"א 125 (4A)",
+          "security_id": "5122510",
+          "copy_value": "5122510",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.02,
+          "feeLabel": "0% + נאמנות 0.02%",
+          "trackingDiffNum": 10.77,
+          "trackingDiffLabel": "תשואה 12 ח׳: +10.77% (לפני השוואת מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: עלות כוללת 0.02%, נכסים של 2.2 מיליארד ₪. חיסרון: דמי ניהול עשויים להתעדכן בעתיד.",
+          "rankScore": 95,
+          "rankLabel": "היעילה בקבוצה",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5122510"
+        },
+        {
+          "id": "5109889",
+          "name": "MTF מחקה ת\"א 125 (4A)",
+          "security_id": "5109889",
+          "copy_value": "5109889",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.1,
+          "feeLabel": "0.10% + נאמנות 0%",
+          "trackingDiffNum": 10.69,
+          "trackingDiffLabel": "תשואה 12 ח׳: +10.69% (לפני השוואת מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: דמי נאמנות 0%, ותיקה (2008) וגדולה (2.34 מיליארד ₪). חיסרון: סה״כ עלות גבוהה מהראל.",
+          "rankScore": 84,
+          "rankLabel": "טובה",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5109889"
+        }
+      ]
+    },
+    "bonds": {
+      "label": "אג״ח / תל-בונד 60",
+      "takeaway": "בקרנות תל-בונד 60 צמודות, הראל (5121835) זולה יותר בעלות כוללת (0.218%) לעומת MTF ואי.בי.אי (0.28%).",
+      "items": [
+        {
+          "id": "5121835",
+          "name": "הראל מחקה תל בונד 60 צמודות",
+          "security_id": "5121835",
+          "copy_value": "5121835",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.218,
+          "feeLabel": "0.20% + נאמנות 0.018%",
+          "trackingDiffNum": 1.89,
+          "trackingDiffLabel": "YTD: +1.89% (לבדיקה מול מדד)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: העלות הכוללת הנמוכה בקבוצה (0.218%). חיסרון: חשופה לריבית ולמדד המחירים לצרכן.",
+          "rankScore": 89,
+          "rankLabel": "זולה בקבוצה",
+          "source": "Funder",
+          "url": "https://www.funder.co.il/fund/5121835"
+        },
+        {
+          "id": "5122262",
+          "name": "MTF מחקה תל בונד 60 צמודות",
+          "security_id": "5122262",
+          "copy_value": "5122262",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.28,
+          "feeLabel": "0.25% + נאמנות 0.03%",
+          "trackingDiffNum": 2.13,
+          "trackingDiffLabel": "תשואה 12 ח׳: +2.13% (YTD: +1.82%)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: היקף נכסים גדול מאי.בי.אי (343 מ׳ ₪). חיסרון: יקרה מהראל ב-0.062% בשנה.",
+          "rankScore": 78,
+          "rankLabel": "בינוני",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5122262"
+        },
+        {
+          "id": "5115100",
+          "name": "אי.בי.אי. מחקה תל בונד 60 צמודות",
+          "security_id": "5115100",
+          "copy_value": "5115100",
+          "fundType": "קרן מחקה",
+          "feeNum": 0.28,
+          "feeLabel": "0.25% + נאמנות 0.03%",
+          "trackingDiffNum": 2.13,
+          "trackingDiffLabel": "תשואה 12 ח׳: +2.13% (YTD: +1.81%)",
+          "feeChange": "אין התראה פתוחה",
+          "feeChangeType": "none",
+          "proCon": "יתרון: ותיקה (2010), תשואה זהה ל-MTF. חיסרון: קטנה יותר (92.9 מ׳ ₪) ויקרה מהראל.",
+          "rankScore": 74,
+          "rankLabel": "בינוני",
+          "source": "Bizportal",
+          "url": "https://www.bizportal.co.il/mutualfunds/quote/generalview/5115100"
+        }
+      ]
+    }
+  },
+  "ratings": [
+    {
+      "id": "rat_1",
+      "region": "global",
+      "assetType": "מניה",
+      "signalType": "earnings_signal",
+      "confidence": "high",
+      "name": "Micron",
+      "ticker": "MU",
+      "stance": "watch",
+      "stanceLabel": "תוצאות חזקות, ירידה במניה",
+      "hasFeeChange": false,
+      "feeNote": "",
+      "house": "Micron Q1 Report",
+      "summary": "החברה עקפה את התחזיות עם הכנסות שצמחו פי 4 בזכות הביקוש לשבבי AI, אך המניה ירדה ב-6% במסחר המאוחר עקב ציפיות גבוהות מדי.",
+      "access": "open",
+      "url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+      "promo_flag": "clean",
+      "promo_reason": "",
+      "id_verified": false
+    },
+    {
+      "id": "rat_2",
+      "region": "global",
+      "assetType": "מניה",
+      "signalType": "earnings_signal",
+      "confidence": "high",
+      "name": "Nike",
+      "ticker": "NKE",
+      "stance": "sell",
+      "stanceLabel": "פספוס תחזיות",
+      "hasFeeChange": false,
+      "feeNote": "",
+      "house": "Nike Q2 Report",
+      "summary": "נייקי פספסה את הערכות הרווח וההכנסות עם ירידה במכירות בכל השווקים המרכזיים, תחת ניסיון התאוששות של המנכ\"ל החדש.",
+      "access": "open",
+      "url": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
+      "promo_flag": "clean",
+      "promo_reason": "",
+      "id_verified": false
+    },
+    {
+      "id": "rat_3",
+      "region": "global",
+      "assetType": "מניה",
+      "signalType": "earnings_signal",
+      "confidence": "medium",
+      "name": "Costco",
+      "ticker": "COST",
+      "stance": "buy",
+      "stanceLabel": "העלאת מחיר יעד",
+      "hasFeeChange": false,
+      "feeNote": "",
+      "house": "CNBC Investing Club",
+      "summary": "העלאת מחיר יעד לאחר רבעון חזק המעיד על חזרה למסלול צמיחה. הסיכון העיקרי הוא תמחור גבוה ביחס למגזר.",
+      "access": "paywall",
+      "url": "https://www.cnbc.com/investingclub/2026/12/10/costco-keeps-its-comeback-alive-and-were-raising-our-price-target-after-a-solid-quarter.html",
+      "promo_flag": "suspected",
+      "promo_reason": "תוכן מועדון מנויים ללא דעה מאזנת",
+      "id_verified": false
+    },
+    {
+      "id": "rat_4",
+      "region": "israel",
+      "assetType": "מניה",
+      "signalType": "credit_risk",
+      "confidence": "high",
+      "name": "אפולו פאוור",
+      "ticker": "APLD",
+      "stance": "sell",
+      "stanceLabel": "סיכון תפעולי",
+      "hasFeeChange": false,
+      "feeNote": "",
+      "house": "דיווח בורסאי",
+      "summary": "החברה מפטרת שליש מעובדיה בישראל עקב הפסדים כבדים וצורך בהתייעלות דחופה, למרות צמיחה בהכנסות.",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569960#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": "",
+      "id_verified": false
+    },
+    {
+      "id": "rat_5",
+      "region": "israel",
+      "assetType": "קרן נאמנות",
+      "signalType": "fee_change",
+      "confidence": "high",
+      "name": "קרנות נאמנות (כללי)",
+      "ticker": "N/A",
+      "stance": "watch",
+      "stanceLabel": "התייקרות דמי ניהול",
+      "hasFeeChange": true,
+      "feeNote": "עלייה בדמי הניהול בקרנות רבות החל מינואר",
+      "house": "בדיקת גלובס",
+      "summary": "עם פתיחת השנה האזרחית, קרנות נאמנות רבות מעלות את דמי הניהול, מה שצפוי לשחוק את התשואה נטו למשקיעים.",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569781#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": "",
+      "id_verified": false
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "opp_1",
+      "region": "global",
+      "title": "מניות 'מכירות סוף שנה' (Tax-Loss Selling)",
+      "catalyst": "סיום מכירות לצורכי מס בדצמבר עשוי להוביל לתיקון כלפי מעלה בינואר",
+      "risk": "חולשה פונדמנטלית מתמשכת בחברות שנחבטו",
+      "source": "MarketWatch Top Stories",
+      "access": "open",
+      "url": "https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457?mod=mw_rss_topstories"
+    }
+  ],
+  "israelMacro": [
+    {
+      "id": "isr_macro_1",
+      "region": "israel",
+      "title": "מתקפה נרחבת באיראן והגבלות מחמירות בעורף",
+      "summary": "ישראל וארה\"ב פתחו במבצע צבאי נרחב הכולל תקיפת מתקני גרעין בפורדו והר המכוש. פיקוד העורף הורה על סגירת מוסדות חינוך וצמצום פעילות המשק למצב חיוני בלבד עד יום א'.",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569957#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "isr_macro_2",
+      "region": "israel",
+      "title": "מיסוי יורשי דירות בחוק ההסדרים",
+      "summary": "טיוטת חוק ההסדרים מציעה לבטל את הפטור ממס שבח ליורשי דירה יחידה של המוריש. המהלך נועד להגדיל את הכנסות המדינה ולחייב יורשים במכירה או בתשלום מס בדומה למשקיעים.",
+      "source": "גלובס - ראשי",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569982#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    },
+    {
+      "id": "isr_macro_3",
+      "region": "israel",
+      "title": "רפורמה בפנסיה: הפקדה מהיום הראשון",
+      "summary": "משרד האוצר מקדם ביטול של תקופת ההמתנה להפרשות פנסיוניות, כך שמעסיקים יחויבו להפקיד עבור עובדים מיום עבודתם הראשון. בנוסף, תתאפשר בחירה לעובדים מעל גיל פרישה לגבי המשך ההפקדות.",
+      "source": "גלובס - שוק ההון",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569975#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    }
+  ],
+  "globalMacro": [
+    {
+      "id": "global_macro_1",
+      "region": "global",
+      "title": "זינוק במחירי הנפט וצניחה בביטקוין",
+      "summary": "התקיפות באיראן הובילו לזינוק מיידי במחירי הנפט הגולמי במסחר בחוזים, בעוד המטבעות הדיגיטליים רושמים ירידות חדות על רקע המתיחות הגיאופוליטית.",
+      "source": "MarketWatch Top Stories",
+      "access": "open",
+      "url": "https://www.marketwatch.com/story/oil-prices-climb-bitcoin-slides-as-u-s-and-israel-launch-new-strikes-on-iran-21184e67?mod=mw_rss_topstories",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    }
+  ],
+  "privateAssets": [
+    {
+      "id": "priv_1",
+      "region": "israel",
+      "category": "נדל\"ן למגורים",
+      "signalType": "market_event",
+      "stance": "buy",
+      "stanceLabel": "מימוש נכסים",
+      "title": "מכירת אחזקות ב-ICR פרויקטים",
+      "summary": "ישראל קנדה מוכרת 33% מ-ICR לפי שווי של 1.4 מיליארד שקל ללאומי פרטנרס וקבוצת ראם, מהלך שמזרים מזומנים משמעותיים לחברה.",
+      "source": "גלובס - שוק ההון",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569961#utm_source=RSS",
+      "promo_flag": "clean",
+      "promo_reason": ""
+    }
+  ],
+  "columnists": [
+    {
+      "id": "col-0",
+      "region": "global",
+      "author": "Matt Levine",
+      "outlet": "Bloomberg - Money Stuff",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "open",
+      "url": "https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine"
+    },
+    {
+      "id": "col-1",
+      "region": "global",
+      "author": "Martin Wolf",
+      "outlet": "Financial Times",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.ft.com/martin-wolf"
+    },
+    {
+      "id": "col-2",
+      "region": "global",
+      "author": "Gillian Tett",
+      "outlet": "Financial Times",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.ft.com/gillian-tett"
+    },
+    {
+      "id": "col-3",
+      "region": "israel",
+      "author": "שאול אמסטרדמסקי",
+      "outlet": "כאן חדשות",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "open",
+      "url": "https://www.kan.org.il/"
+    },
+    {
+      "id": "col-4",
+      "region": "israel",
+      "author": "סמי פרץ / איתן אבריאל",
+      "outlet": "TheMarker",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.themarker.com/"
+    },
+    {
+      "id": "col-5",
+      "region": "israel",
+      "author": "חנן שטיינהרט",
+      "outlet": "גלובס",
+      "title": "עמוד טורים רשמי",
+      "summary": "גישה ישירה לטורי הפרשנות והעומק של הכותב.",
+      "access": "paywall",
+      "url": "https://www.globes.co.il/"
+    }
+  ]
+}
